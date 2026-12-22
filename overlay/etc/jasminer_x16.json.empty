@@ -1,0 +1,43 @@
+{
+"pools" : [
+{
+"url" : "",
+"user" : "",
+"pass" : ""
+},
+{
+"url" : "",
+"user" : "",
+"pass" : ""
+}
+],
+"pools2" : [
+{
+"url" : "",
+"user" : "",
+"pass" : ""
+},
+{
+"url" : "",
+"user" : "",
+"pass" : ""
+}
+],
+"asic_pool_group" : "0,0,0",
+"etc_switch_threshold" : 70,
+"work_pattern" : 2,
+"asic_enabled_mask" : 7,
+"freq" : 510,
+"asic0_freq" : 510,
+"asic1_freq" : 510,
+"asic2_freq" : 510,
+"asic_rail0" : 860,
+"asic_rail1" : 1150,
+"asic_rail2" : 1500,
+"asic0_rail0" : 860,
+"asic1_rail0" : 860,
+"asic2_rail0" : 860,
+"memory_bank_accept" : "tolerant",
+"memory_cbsc_alu_veto" : "stock",
+"memory_cbsc_alu_veto_min" : 3840
+}

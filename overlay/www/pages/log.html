@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="renderer" content="webkit">
+
+	<title>JasMiner</title>
+
+	<link rel="shortcut icon" href="assets/img/favicon.ico">
+	<link href="assets/css/bootstrap.min.css?v=3.4.0" rel="stylesheet">
+	<link href="assets/font-awesome/css/font-awesome.css" rel="stylesheet">
+	<link href="assets/css/animate.css" rel="stylesheet">
+	<link href="assets/css/style.css?v=2.2.0" rel="stylesheet">
+	<link rel="stylesheet" type="text/css" href="assets/css/plugins/simditor/simditor.css" />
+	<link href="assets/css/plugins/iCheck/custom.css" rel="stylesheet">
+	<link href="assets/css/plugins/toastr/toastr.min.css" rel="stylesheet">
+</head>
+
+<body class="top-navigation">
+
+	<div id="wrapper">
+		<div id="page-wrapper" class="gray-bg">
+			<div class="row border-bottom white-bg">
+				<nav class="navbar navbar-static-top" role="navigation">
+					<div class="navbar-header">
+						<button aria-controls="navbar" aria-expanded="false" data-target="#navbar"
+							data-toggle="collapse" class="navbar-toggle collapsed" type="button">
+							<i class="fa fa-reorder"></i>
+						</button>
+						<a href="index.html#" class=""><img src="assets/img/JasMiner_logo.png"
+								style="width: auto; height: 40px; margin: 5px; padding-left: 10px;"></a>
+					</div>
+					<div class="navbar-collapse collapse" id="navbar">
+						<ul class="nav navbar-nav">
+							<li class="active">
+								<a aria-expanded="false" role="button" href="index.html"> Dashboard</a>
+							</li>
+							<li class="dropdown">
+								<a aria-expanded="false" role="button" href="index.html#" class="dropdown-toggle"
+									data-toggle="dropdown"> Settings <span class="caret"></span></a>
+								<ul role="menu" class="dropdown-menu">
+									<li><a href="pools.html">Miner</a>
+									</li>
+									<li><a href="network.html">Ethernet</a>
+									</li>
+									<li><a href="administor.html">Admin</a>
+								</ul>
+							</li>
+							<li class="dropdown">
+								<a aria-expanded="false" role="button" href="index.html#" class="dropdown-toggle"
+									data-toggle="dropdown"> System <span class="caret"></span></a>
+								<ul role="menu" class="dropdown-menu">
+										<li><a href="log.html">Log</a>
+										</li>
+										<li><a href="upgrade.html">Upgrade</a>
+										</li>
+										<li><a href="self_check.html">Self-check</a>
+										</li>
+										<li><a href="reboot.html">Reboot</a>
+										</li>
+										<li><a href="reset.html">Reset</a>
+										</li>
+									</ul>
+							</li>
+						</ul>
+						<ul class="nav navbar-top-links navbar-right">
+							<li>
+								<a id="refresh-tip" onclick="auto_refresh()">
+									<i id="refresh-status" class="fa fa-refresh"></i>Auto Refresh: OFF
+								</a>
+							</li>
+						</ul>
+					</div>
+				</nav>
+			</div>
+			<div class="wrapper wrapper-content">
+
+				<div class="row">
+					<div class="col-lg-12">
+						<div class="ibox float-e-margins">
+							<div class="ibox-title">
+								<h5>Run Log</h5>
+							</div>
+							<div class="ibox-content">
+								<textarea id="editor" placeholder="Log here" autofocus
+									style="width: 100%; height: 500px;">
+                                </textarea>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-12">
+						<div class="ibox float-e-margins">
+							<div class="ibox-title">
+								<h5>Boot Log</h5>
+							</div>
+							<div class="ibox-content">
+								<textarea id="editor_boot" placeholder="Log here" autofocus style="width: 100%; height: 500px;">
+					                                </textarea>
+					
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="footer">
+			</div>
+			</div>
+		</div>
+	</div>
+
+
+
+
+	<!-- Mainly scripts -->
+	<script src="assets/js/jquery-2.1.1.min.js"></script>
+	<script src="assets/js/bootstrap.min.js?v=3.4.0"></script>
+	<script src="assets/js/plugins/metisMenu/jquery.metisMenu.js"></script>
+	<script src="assets/js/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+
+	<!-- Custom and plugin javascript -->
+	<script src="assets/js/hplus.js?v=2.2.0"></script>
+	<script src="assets/js/plugins/pace/pace.min.js"></script>
+
+	<!-- iCheck -->
+	<script src="assets/js/plugins/iCheck/icheck.min.js"></script>
+	<!-- Toastr script -->
+	<script src="assets/js/plugins/toastr/toastr.min.js"></script>
+
+
+	<script>
+		toastr.options = {
+			"closeButton": false,
+			"debug": false,
+			"progressBar": false,
+			"positionClass": "toast-top-center",
+			"onclick": null,
+			"showDuration": "200",
+			"hideDuration": "1000",
+			"timeOut": "2000",
+			"extendedTimeOut": "500",
+			"showEasing": "swing",
+			"hideEasing": "linear",
+			"showMethod": "fadeIn",
+			"hideMethod": "fadeOut"
+		}
+		$(document).ready(function () {
+			f_get_message();
+			f_get_start_message();
+			/* wlan_menu_(); wifi removed */
+		});
+
+		refresh = false;
+
+		function f_get_message() {
+			if (refresh) {
+				window.setTimeout("f_get_message()", 4000);
+			}
+			$.ajax({
+				url: '/cgi-bin/log.cgi',
+				type: 'GET',
+				dataType: 'text',
+				//		timeout: 30000,
+				timeout: 90000,
+				cache: false,
+				success: function (data) {
+					$("#editor").val(data);
+					var textarea = document.getElementById('editor');
+					textarea.scrollTop = textarea.scrollHeight;
+				},
+				error: function () {
+					// toastr.error('Ajax Error', 'The server returned an error!')
+				}
+			});
+		}
+
+		function f_get_start_message() {
+			if (refresh) {
+				window.setTimeout("f_get_start_message()", 4000);
+			}
+			$.ajax({
+				url: '/cgi-bin/start_log.cgi',
+				type: 'GET',
+				dataType: 'text',
+				//		timeout: 30000,
+				timeout: 90000,
+				cache: false,
+				success: function (data) {
+					$("#editor_boot").val(data);
+					var textarea = document.getElementById('editor_boot');
+					textarea.scrollTop = textarea.scrollHeight;
+				},
+				error: function () {
+					// toastr.error('Ajax Error', 'The server returned an error!')
+				}
+			});
+		}
+
+		function auto_refresh() {
+			if (refresh) {
+				refresh = false;
+				$('#refresh-status').removeClass('fa-spin');
+				$('#refresh-tip').contents().last().replaceWith(" Auto Refresh: OFF");
+			} else {
+				refresh = true;
+				$('#refresh-status').addClass('fa-spin');
+				$('#refresh-tip').contents().last().replaceWith(" Auto Refresh: OPEN");
+				f_get_message();
+				f_get_start_message();
+			}
+		}
+
+		function wlan_menu_() {
+			$.ajax({
+				url: '/cgi-bin/get_miner_type.cgi',
+				type: 'GET',
+				dataType: 'json',
+				timeout: 30000,
+				cache: false,
+				success: function (data) {
+					try {
+						miner_type_v = data.minertype.split(' ').slice(-1)[0];
+						if (miner_type_v == "X16-P") {
+							$("#wlan_menu").hide();
+						} else {
+							$("#wlan_menu").show();
+						}
+					} catch (err) {
+					}
+				},
+				error: function () {
+				}
+			});
+		}
+
+	</script>
+
+
+</body>
+
+</html>

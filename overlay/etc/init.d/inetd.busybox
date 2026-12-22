@@ -1,0 +1,4 @@
+#!/bin/sh
+# Disabled for security: inetd (telnet on port 23, ftp on port 21) is an attack
+# surface a miner does not need.
+exit 0

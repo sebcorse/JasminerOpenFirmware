@@ -1,0 +1,22 @@
+# Files of the official image (JasMiner-X16-Q-20241014-141748) that our firmware
+# removes, one path per line, relative to the root of its file system. The build
+# fails if one of them is missing: the base is fixed, so a missing file is a
+# mistake in this list.
+
+# The wifi: the access point and the WLAN settings (only eth0 is used, see
+# etc/init.d/eth_route.sh).
+www/pages/wlan.html
+www/pages/quick_configuration_wlan.html
+www/pages/cgi-bin/get_wlan_network.cgi
+www/pages/cgi-bin/get_wlan_status.cgi
+www/pages/cgi-bin/set_wlan_connection.cgi
+www/pages/cgi-bin/set_wlan_network.cgi
+www/pages/cgi-bin/set_wlan_switch.cgi
+
+# The quick pool setup page: the Miner page does it.
+www/pages/quick_configuration_pool.html
+
+# Sunlune's redundancy allocation, replaced by core/repair_calc.c: nothing in
+# the image uses it (only "make REPAIR=original" and tools/repair_diff/ do,
+# with a copy taken from the stock image).
+usr/lib/librepairarm.so

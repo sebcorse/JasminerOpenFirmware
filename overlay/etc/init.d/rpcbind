@@ -1,0 +1,4 @@
+#!/bin/sh
+# Disabled for security: rpcbind (port 111) is an attack surface a miner does
+# not need.
+exit 0

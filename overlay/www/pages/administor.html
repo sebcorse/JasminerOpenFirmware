@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="renderer" content="webkit">
+
+		<title>JasMiner</title>
+
+		<link rel="assets/shortcut icon" href="assets/img/favicon.ico">
+		<link href="assets/css/bootstrap.min.css?v=3.4.0" rel="stylesheet">
+		<link href="assets/font-awesome/css/font-awesome.css" rel="stylesheet">
+		<link href="assets/css/animate.css" rel="stylesheet">
+		<link href="assets/css/style.css?v=2.2.0" rel="stylesheet">
+
+		<link href="assets/css/plugins/iCheck/custom.css" rel="stylesheet">
+
+		<link href="assets/css/plugins/chosen/chosen.css" rel="stylesheet">
+
+		<link href="assets/css/plugins/switchery/switchery.css" rel="stylesheet">
+
+		<link href="assets/css/plugins/jasny/jasny-bootstrap.min.css" rel="stylesheet">
+
+		<link href="assets/css/plugins/nouslider/jquery.nouislider.css" rel="stylesheet">
+
+		<link href="assets/css/plugins/datapicker/datepicker3.css" rel="stylesheet">
+
+		<link href="assets/css/plugins/ionRangeSlider/ion.rangeSlider.css" rel="stylesheet">
+		<link href="assets/css/plugins/ionRangeSlider/ion.rangeSlider.skinFlat.css" rel="stylesheet">
+
+		<link href="assets/css/plugins/colorpicker/css/bootstrap-colorpicker.min.css" rel="stylesheet">
+
+	</head>
+
+	<body class="top-navigation">
+
+		<div id="wrapper">
+			<div id="page-wrapper" class="gray-bg">
+				<div class="row border-bottom white-bg">
+					<nav class="navbar navbar-static-top" role="navigation">
+						<div class="navbar-header">
+							<button aria-controls="navbar" aria-expanded="false" data-target="#navbar"
+								data-toggle="collapse" class="navbar-toggle collapsed" type="button">
+								<i class="fa fa-reorder"></i>
+							</button>
+							<a href="index.html#" class=""><img src="assets/img/JasMiner_logo.png" style="width: auto; height: 40px; margin: 5px; padding-left: 10px;"></a>
+						</div>
+						<div class="navbar-collapse collapse" id="navbar">
+							<ul class="nav navbar-nav">
+								<li class="active">
+									<a aria-expanded="false" role="button" href="index.html"> Dashboard</a>
+								</li>
+								<li class="dropdown">
+									<a aria-expanded="false" role="button" href="index.html#" class="dropdown-toggle"
+										data-toggle="dropdown"> Settings <span class="caret"></span></a>
+									<ul role="menu" class="dropdown-menu">
+										<li><a href="pools.html">Miner</a>
+										</li>
+										<li><a href="network.html">Ethernet</a>
+										</li>
+										<li><a href="administor.html">Admin</a>
+									</ul>
+								</li>
+								<li class="dropdown">
+									<a aria-expanded="false" role="button" href="index.html#" class="dropdown-toggle"
+										data-toggle="dropdown"> System <span class="caret"></span></a>
+									<ul role="menu" class="dropdown-menu">
+										<li><a href="log.html">Log</a>
+										</li>
+										<li><a href="upgrade.html">Upgrade</a>
+										</li>
+										<li><a href="self_check.html">Self-check</a>
+										</li>
+										<li><a href="reboot.html">Reboot</a>
+										</li>
+										<li><a href="reset.html">Reset</a>
+										</li>
+									</ul>
+								</li>
+							</ul>
+						</div>
+					</nav>
+				</div>
+				<div class="wrapper wrapper-content">
+					<div class="container" style="width: 100%;">
+						<div class="row">
+						        <div class="col-lg-12">
+						            <div class="ibox float-e-margins">
+						                <div class="ibox-title">
+						                    <h5>Change Password</h5>
+						                </div>
+										<div class="ibox-content">
+										    <form class="form-horizontal m-t" id="signupForm">
+												<div class="form-group">
+													<label class="col-sm-2 control-label">Current Password</label>
+													<div class="input-group col-sm-9 m-b">
+														<input type="password" class="form-control" name="password" id="inputPassword1">
+													</div>
+													<label class="col-sm-2 control-label">New Password</label>
+													<div class="input-group col-sm-9 m-b">
+														<input type="password" class="form-control" name="password" id="inputPassword2">
+													</div>
+													<label class="col-sm-2 control-label">Confirm Password</label>
+													<div class="input-group col-sm-9 m-b">
+														<input type="password" class="form-control" name="confirm_password" id="inputPassword3">
+													</div>
+												<div class="hr-line-dashed"></div>
+												<div class="form-group">
+												    <div class="col-sm-4 col-sm-offset-2">
+												        <button class="btn btn-primary" type="button" onclick="f_submit_newpwd()">Submit</button>
+												    </div>
+												</div>
+										    </form>
+										</div>
+						            </div>
+						        </div>
+						    </div>
+						</div>
+					</div>
+				<div class="footer">
+			</div>
+
+			</div>
+		</div>
+
+
+
+
+		<!-- Mainly scripts -->
+		<script src="assets/js/jquery-2.1.1.min.js"></script>
+		<script src="assets/js/bootstrap.min.js?v=3.4.0"></script>
+		<script src="assets/js/plugins/metisMenu/jquery.metisMenu.js"></script>
+		<script src="assets/js/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+
+		<!-- Custom and plugin javascript -->
+		<script src="assets/js/hplus.js?v=2.2.0"></script>
+		<script src="assets/js/plugins/pace/pace.min.js"></script>
+
+		<!-- jQuery Validation plugin javascript-->
+		<script src="assets/js/plugins/validate/jquery.validate.min.js"></script>
+		<script src="assets/js/plugins/validate/messages_zh.min.js"></script>
+		<script>
+        $().ready(function () {
+            // validate the comment form when it is submitted
+            // $("#commentForm").validate();
+			/* wlan_menu_(); wifi removed */
+            // validate signup form on keyup and submit
+            $("#signupForm").validate({
+                rules: {
+                    password: {
+                        required: true,
+                        minlength: 4,
+						maxlength: 8,
+                    },
+                    confirm_password: {
+                        required: true,
+                        minlength: 4,
+						maxlength: 8,
+                        equalTo: "#inputPassword2"
+                    }
+                },
+                messages: {
+                    password: {
+                        required: "Please enter your password !",
+                        minlength: "Please enter the password of 4 to 8 characters !",
+						maxlength: "Please enter the password of 4 to 8 characters !"
+                    },
+                    confirm_password: {
+                        required: "Lease enter your password!",
+                        minlength: "Please enter the password of 4 to 8 characters !",
+						maxlength: "Please enter the password of 4 to 8 characters !",
+                        equalTo: "The two entered passwords do not match !"
+                    }
+                }
+            });
+        });
+		function f_submit_newpwd() {
+
+			old_pwd = $("#inputPassword1").val();
+			new_pwd = $("#inputPassword2").val();
+			new_pwd_confirm = $("#inputPassword3").val();
+			if (!old_pwd || !new_pwd || !new_pwd_confirm) {
+				alert("input passwd");
+				return;
+			}
+			if (old_pwd.length > 8 || new_pwd.length > 8 || new_pwd_confirm.length > 8) {
+				alert("length of passed is less than or equal to 8");
+				return;
+			}
+			if (old_pwd.length < 4 || new_pwd.length < 4 || new_pwd_confirm.length < 4) {
+				alert("length of passed is more than or equal to 4");
+				return;
+			}
+			if (new_pwd != new_pwd_confirm) {
+				alert("new passwd should be equal to confirm passwd");
+				return;
+			}
+			if (new_pwd == old_pwd) {
+				alert("new passwd is equal to old passwd");
+				return;
+			}
+			$.ajax({
+				url: '/cgi-bin/administor.cgi',
+				type: 'POST',
+				dataType: 'json',
+				timeout: 30000,
+				cache: false,
+				data: {old_pwd:old_pwd, new_pwd:new_pwd, new_pwd_confirm:new_pwd_confirm},
+				// The answer says whether the password changed, and why not.
+				success: function(data) {
+					if (data && data.code === 0) {
+						alert("The password is changed: log in again with the new one.");
+						window.location.reload();
+						return;
+					}
+					alert(data && data.message ? data.message : "The password was not changed.");
+				},
+				error: function() {
+					alert("The password was not changed.");
+				}
+			});
+		}
+
+		function wlan_menu_() {
+				$.ajax({
+					url: '/cgi-bin/get_miner_type.cgi',
+					type: 'GET',
+					dataType: 'json',
+					timeout: 30000,
+					cache: false,
+					success: function (data) {
+						try {
+							miner_type_v = data.minertype.split(' ').slice(-1)[0];
+							if (miner_type_v == "X16-P") {
+								$("#wlan_menu").hide();
+							} else {
+								$("#wlan_menu").show();
+							}
+						} catch (err) {
+						}
+					},
+					error: function () {
+					}
+				});
+			}
+		</script>
+
+
+	</body>
+
+</html>

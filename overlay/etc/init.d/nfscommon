@@ -1,0 +1,4 @@
+#!/bin/sh
+# Disabled for security: rpc.statd (port 111, NFS) is an attack surface a miner
+# does not need.
+exit 0

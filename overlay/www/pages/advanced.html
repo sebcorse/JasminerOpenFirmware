@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="JasMiner">
+      <meta name="author" content="JasMiner">
+      <title>JasMiner</title>
+      <!-- Bootstrap core CSS -->
+      <link href="assets/plugins/bootstrap@5.0.0-beta2/bootstrap.min.css" rel="stylesheet">
+      <link rel="shortcut icon" href="assets/img/favicon.png">
+      <!-- Custom styles -->
+      <link href="assets/css/styles.css" rel="stylesheet">
+      <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+<script type="text/javascript" src="/js/xhr.js"></script>
+<script type="text/javascript" src="/js/jquery-1.10.2.js"></script>
+<script type="text/javascript" src="/js/json2.min.js"></script>
+<script>
+
+function f_get_advanced()
+{
+	$.ajax({
+		url: '/cgi-bin/get_advanced.cgi',
+		type: 'GET',
+		dataType: 'json',
+		timeout: 30000,
+		cache: false,
+		success: function(data) {
+			try
+			{
+				var coin = data.coin
+				$("#coin_s").val(coin)
+
+				var freq = data.freq
+				$("#freq_s").val(freq)
+			}
+			catch(err)
+			{
+				alert('Invalid Network configuration file. Reset the miner.');
+			}
+		},
+		error: function() {
+			alert('Ajax Error');
+		}
+	});
+}
+
+function f_submit_advanced()
+{
+	showLoader()
+	setTimeout(function(){
+		hideLoader()
+	}, 5000);
+	
+	var coin=$("#coin_s").val()
+	var freq=$("#freq_s").val()
+
+	$.ajax({
+		url: '/cgi-bin/set_advanced.cgi',
+		type: 'POST',
+		dataType: 'json',
+		timeout: 30000,
+		cache: false,
+		data: {coin:coin, freq:freq},
+		success: function(data) {
+			window.location.reload();
+		},
+		error: function() {
+			window.location.reload();
+		}
+	});
+}
+
+$(document).ready(function() {
+	f_get_advanced();
+   /* wlan_menu_(); wifi removed */
+});
+
+function wlan_menu_() {
+   $.ajax({
+      url: '/cgi-bin/get_miner_type.cgi',
+      type: 'GET',
+      dataType: 'json',
+      timeout: 30000,
+      cache: false,
+      success: function (data) {
+         try {
+            miner_type_v = data.minertype.split(' ').slice(-1)[0];
+            if (miner_type_v == "X16-P") {
+               $("#wlan_menu").hide();
+            } else {
+               $("#wlan_menu").show();
+            }
+         } catch (err) {
+         }
+      },
+      error: function () {
+      }
+   });
+}
+</script>
+   </head>
+   <body>
+		<div class="loader-page no-show">
+			<div>
+				<div class="loader">Loading...</div>
+			</div>
+			<div class="loader-text">Please wait</div>
+
+		</div>
+      <!-- mobile header -->
+      <header class="navbar navbar-dark sticky-top navbar-dark flex-md-nowrap p-0 shadow">
+         
+         <a class="navbar-logo-mobile" href="#">
+            <img src="assets/img/JasMiner_logo.png" alt="JasMiner Logo" />   
+         </a> 
+          
+         <button class="navbar-toggler position-absolute d-md-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+         </button>
+      </header>
+      <!-- mobile header end -->
+      <div class="container-fluid">
+         <div class="row" id="content">
+            <!-- Sidebar Nav start -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block navbar-dark sidebar collapse row-no-space"
+               style="padding: 0%;">
+               <div class="position-sticky height-100">
+                  <div class="sidebar-content-wrapper">
+                     
+                     <a class="navbar-logo" href="#">
+                        <img src="assets/img/JasMiner_logo.png" alt="JasMiner Logo" />   
+                     </a>   
+                        
+                     <ul class="nav flex-column mt-4">
+                        <li class="nav-item">
+                           <a class="nav-link" aria-current="page" href="index.html">
+                              <span data-feather="file-text"></span>
+                              Overview
+                           </a>
+                        </li>
+                        <li class="nav-item">
+                           <a class="nav-link" href="minerStatus.html">
+                              <span data-feather="layers"></span>
+                              Status
+                           </a>
+                        </li>
+                     </ul>
+                     <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                        <span>Settings</span>
+                     </h6>
+                     <ul class="nav flex-column mb-2">
+                        <li class="nav-item">
+                           <a class="nav-link" href="pools.html">
+                           <span data-feather="sliders"></span>
+                              Miner
+                              </a>
+                        </li>
+                        <li class="nav-item">
+                           <a class="nav-link" href="network.html">
+                              <span data-feather="rss"></span>
+                              Network
+                           </a>
+                        </li>
+                        <li class="nav-item">
+                           <a class="nav-link" href="administor.html">
+                              <span data-feather="users"></span>
+                              Admin
+                           </a>
+                        </li>
+                        <li class="nav-item" style="display:none">
+                           <a class="nav-link active" href="advanced.html">
+                              <span data-feather="settings"></span>
+                              Advanced
+                           </a>
+                        </li>
+                     </ul>
+                     <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                        <span>System</span>
+                     </h6>
+                     <ul class="nav flex-column mb-2">
+                        <li class="nav-item">
+                           <a class="nav-link" href="log.html">
+                              <span data-feather="align-left"></span>
+                              Log
+                           </a>
+                        </li>
+                        <li class="nav-item">
+                           <a class="nav-link" href="upgrade.html">
+                              <span data-feather="refresh-ccw"></span>
+                              Upgrade
+                           </a>
+                        </li>
+                        <li class="nav-item">
+                           <a class="nav-link" href="reboot.html">
+                              <span data-feather="radio"></span>
+                              Reboot
+                           </a>
+                        </li>
+                        <li class="nav-item">
+                           <a class="nav-link" href="reset.html">
+                              <span data-feather="rotate-cw"></span>
+                              Reset
+                           </a>
+                        </li>
+                        <li class="nav-item"  style="display:none">
+                           <a class="nav-link" href="findMiner.html">
+                              <span data-feather="search"></span>
+                              Find Miner
+                           </a>
+                        </li>
+                     </ul>
+                  </div>
+               </div>
+            </nav>
+            <!-- Sidebar Nav end -->
+            <!-- Main content start -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+               <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-2 pb-2 mb-3">
+                  <div class="main-h1">Advanced</div>
+                  <div class="btn-toolbar mb-2 mb-md-0">
+                     <div class="dropdown" style="display:none">
+                        <button class="btn btn-sm dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                           <span data-feather="user"></span>
+                           Admin
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                           <li><a class="dropdown-item" href="#">Account details</a></li>
+                           <li><a class="dropdown-item" href="#">Sign out</a></li>
+                        </ul>
+                     </div>
+                  </div>
+               </div>
+               <!-- Form Pools start -->
+               <form>
+                  <!--card 2 start -->
+                  <div class="row mt-4" style="display:none">
+                     <div class="col-12">
+                        <div class="card">
+                           <div class="card-top">
+                              <div class="card-header-title">Coin Select</div>
+                           </div>
+                           <div class="card-body">
+                              <div class="advanced mt-5 mb-4">
+                                 <!--Operation Mode start -->
+								 <div style="text-align: center">
+									 <select name="coin" id="coin_s" style="width:200px">
+									  <option value ="eth" selected="selected">ETH</option>
+									  <option value ="etc">ETC</option>
+									</select>
+								 <div>
+                                 <!--Operation Mode end -->
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <!--card 2 end -->
+                  <!--card 2 start -->
+                  <div class="row mt-4" style="display:none">
+                     <div class="col-12">
+                        <div class="card">
+                           <div class="card-top">
+                              <div class="card-header-title">Frequency Select</div>
+                           </div>
+                           <div class="card-body">
+                              <div class="advanced mt-5 mb-4">
+                                 <!--Operation Mode start -->
+								 <div style="text-align: center">
+									 <select name="freq" id="freq_s" style="width:200px">
+									  <option value ="200" selected="selected">200MHZ</option>
+									  <option value ="225">225MHZ</option>
+									  <option value="250">250MHZ</option>
+									</select>
+								 <div>
+                                 <!--Operation Mode end -->
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <!--card 2 end -->
+                  <!--card 1 start -->
+                  <div class="row mt-4" style="display:none">
+                     <div class="col-12">
+                        <div class="card">
+                           <div class="card-top">
+                              <div class="card-header-title">Fan Speed</div>
+                           </div>
+                           <div class="card-body">
+                              <div class="advanced mt-4 mb-4">
+                                 <!--Fan Speed start -->
+                                 <div class="form-check">
+                                   <input class="form-check-input" type="radio" name="fanSpeed" id="fanSpeed1" value="auto" onclick="showOrHideRange(value)" checked />
+                                   <label class="form-check-label" for="fanSpeed1">
+                                     Auto
+                                   </label>
+                                 </div>
+                                 <div class="form-check">
+                                   <input class="form-check-input" type="radio" name="fanSpeed" id="fanSpeed2" value="manual" onclick="showOrHideRange(value)" />
+                                   <label class="form-check-label" for="fanSpeed2">
+                                     Manual
+                                   </label>
+                                 </div>
+                                 <div class="speed-range" id="speedRange">
+                                    <input type="range" class="form-range" min="0" max="100" value=50  onchange="updateRange(this.value)" /> 
+                                    <div>Select fan speed: <span id="textRange"></span> </div>
+                                 </div>
+                                 <!--Fan Speed end -->
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <!--card 1 end -->
+                  <!--card 2 start -->
+                  <div class="row mt-4" style="display:none">
+                     <div class="col-12">
+                        <div class="card">
+                           <div class="card-top">
+                              <div class="card-header-title">Operation Mode</div>
+                           </div>
+                           <div class="card-body">
+                              <div class="advanced mt-5 mb-4">
+                                 <!--Operation Mode start -->
+                                 <div class="form-check">
+                                   <input class="form-check-input" type="radio" name="modes" id="mode1" checked>
+                                   <label class="form-check-label" for="mode1">
+                                     High-efficiency
+                                   </label>
+                                 </div>
+                                 <div class="form-check">
+                                   <input class="form-check-input" type="radio" name="modes" id="mode2">
+                                   <label class="form-check-label" for="mode2">
+                                     Balance
+                                   </label>
+                                 </div>
+                                 <div class="form-check mb-3">
+                                   <input class="form-check-input" type="radio" name="modes" id="mode3">
+                                   <label class="form-check-label" for="mode3">
+                                     High-performance
+                                   </label>
+                                 </div>
+                                 <!--Operation Mode end -->
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <!--card 2 end -->
+
+                  <div class="d-grid mt-3 justify-content-md-end">
+                     <button class="btn btn-primary" type="button" onclick="f_submit_advanced()">APPLY</button>
+                  </div>
+               </form>
+               <!-- Form Pools end -->
+            </main>
+            <!-- Main content end -->
+         </div>
+      </div>
+      <!-- Bootstrap Bundle with Popper -->
+      <script src="assets/plugins/bootstrap@5.0.0-beta2/bootstrap.bundle.min.js"></script>
+      <!-- Feather Icons -->
+      <script src="assets/plugins/feather-icons@4.28.0/feather.min.js"></script> 
+      <!-- Custom JS -->
+      <script src="assets/js/main.js"></script>
+   </body>
+</html>

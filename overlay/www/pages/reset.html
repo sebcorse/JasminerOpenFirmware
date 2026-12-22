@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="renderer" content="webkit">
+
+		<title>JasMiner</title>
+		<link rel="shortcut icon" href="assets/img/favicon.ico">
+		<link href="assets/css/bootstrap.min.css?v=3.4.0" rel="stylesheet">
+		<link href="assets/font-awesome/css/font-awesome.css" rel="stylesheet">
+		<link href="assets/css/animate.css" rel="stylesheet">
+		<link href="assets/css/plugins/dropzone/basic.css" rel="stylesheet">
+		<link href="assets/css/plugins/dropzone/dropzone.css" rel="stylesheet">
+		<link href="assets/css/style.css?v=2.2.0" rel="stylesheet">
+		<link href="assets/js/plugins/layer/skin/layer.css" rel="stylesheet">
+		<link href="assets/css/plugins/toastr/toastr.min.css" rel="stylesheet">
+		
+	</head>
+
+	<body class="top-navigation">
+
+		<div id="wrapper">
+			<div id="page-wrapper" class="gray-bg">
+				<div class="row border-bottom white-bg">
+					<nav class="navbar navbar-static-top" role="navigation">
+						<div class="navbar-header">
+							<button aria-controls="navbar" aria-expanded="false" data-target="#navbar"
+								data-toggle="collapse" class="navbar-toggle collapsed" type="button">
+								<i class="fa fa-reorder"></i>
+							</button>
+							<a href="index.html#" class=""><img src="assets/img/JasMiner_logo.png" style="width: auto; height: 40px; margin: 5px; padding-left: 10px;"></a>
+						</div>
+						<div class="navbar-collapse collapse" id="navbar">
+							<ul class="nav navbar-nav">
+								<li class="active">
+									<a aria-expanded="false" role="button" href="index.html"> Dashboard</a>
+								</li>
+								<li class="dropdown">
+									<a aria-expanded="false" role="button" href="index.html#" class="dropdown-toggle"
+										data-toggle="dropdown"> Settings <span class="caret"></span></a>
+									<ul role="menu" class="dropdown-menu">
+										<li><a href="pools.html">Miner</a>
+										</li>
+										<li><a href="network.html">Ethernet</a>
+										</li>
+										<li><a href="administor.html">Admin</a>
+									</ul>
+								</li>
+								<li class="dropdown">
+									<a aria-expanded="false" role="button" href="index.html#" class="dropdown-toggle"
+										data-toggle="dropdown"> System <span class="caret"></span></a>
+									<ul role="menu" class="dropdown-menu">
+										<li><a href="log.html">Log</a>
+										</li>
+										<li><a href="upgrade.html">Upgrade</a>
+										</li>
+										<li><a href="self_check.html">Self-check</a>
+										</li>
+										<li><a href="reboot.html">Reboot</a>
+										</li>
+										<li><a href="reset.html">Reset</a>
+										</li>
+									</ul>
+								</li>
+							</ul>
+						</div>
+					</nav>
+				</div>
+            <div class="wrapper wrapper-content">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="ibox float-e-margins">
+                            <div class="row text-center">
+                            	<div class="ibox-title">
+                            	    <h5>Reset Miner</h5>
+                            	</div>
+                            	<div class="ibox-content">
+                            		<h5>Pools settings and passwords will be reset to factory defaults.</h5>
+									<h5>This web interface will become unavailable after you press the reset button and the miner will be restart. Please wait until the reboot cycle is completes.</h5>
+                            	   <a href="javascript:;" class="btn btn-primary btn-block " id="reset-a" onclick="f_submit_reset()"><i class="fa fa-repeat"></i> Reset Now</a>
+                            	</div>
+                            </div>
+						</div>
+					</div>
+				</div>
+			<div class="footer">
+			</div>
+		</div>
+
+
+
+
+		<!-- Mainly scripts -->
+		<script src="assets/js/jquery-2.1.1.min.js"></script>
+		<script src="assets/js/bootstrap.min.js?v=3.4.0"></script>
+		<script src="assets/js/plugins/metisMenu/jquery.metisMenu.js"></script>
+		<script src="assets/js/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+		
+		<!-- Custom and plugin javascript -->
+		<script src="assets/js/hplus.js?v=2.2.0"></script>
+		<script src="assets/js/plugins/pace/pace.min.js"></script>
+		
+		<!-- layer javascript -->
+		<script src="assets/js/plugins/layer/layer.min.js"></script>
+		<!-- Toastr script -->
+		<script src="assets/js/plugins/toastr/toastr.min.js"></script><strong></strong>
+		<script>
+			$(document).ready(function () {
+					/* wlan_menu_(); wifi removed */
+				});
+			toastr.options = {
+				"closeButton": false,
+				"debug": false,
+				"progressBar": false,
+				"positionClass": "toast-top-center",
+				"onclick": null,
+				"showDuration": "200",
+				"hideDuration": "1000",
+				"timeOut": "2000",
+				"extendedTimeOut": "500",
+				"showEasing": "swing",
+				"hideEasing": "linear",
+				"showMethod": "fadeIn",
+				"hideMethod": "fadeOut"
+			}
+			layer.use('extend/layer.ext.js'); //载入layer拓展模块
+			function f_submit_reset() {
+				if(confirm('Really reset all changes?')) {
+					document.getElementById("reset-a").style.pointerEvents = 'none';
+					layer.load(50, 0);
+					setTimeout(function(){
+			         //重载之前，提示框显示
+			         //confirm('');
+			         alert("Reset finish, reload!");
+						document.getElementById("reboot-a").style.pointerEvents = '';
+						window.location.reload();
+					}, 50000);
+					
+					$.ajax({
+						url: '/cgi-bin/reset.cgi',
+						type: 'GET',
+						dataType: 'json',
+						timeout: 30000,
+						cache: false,
+						data: {},
+						success: function(data) {
+						},
+						error: function() {
+							toastr.error('Ajax Error', 'The server returned an error!')
+						}
+					});
+				}
+			}
+			
+			function wlan_menu_() {
+					$.ajax({
+						url: '/cgi-bin/get_miner_type.cgi',
+						type: 'GET',
+						dataType: 'json',
+						timeout: 30000,
+						cache: false,
+						success: function (data) {
+							try {
+								miner_type_v = data.minertype.split(' ').slice(-1)[0];
+								if (miner_type_v == "X16-P") {
+									$("#wlan_menu").hide();
+								} else {
+									$("#wlan_menu").show();
+								}
+							} catch (err) {
+							}
+						},
+						error: function () {
+						}
+					});
+				}
+		</script>
+
+
+	</body>
+
+</html>

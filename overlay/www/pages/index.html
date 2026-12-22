@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="renderer" content="webkit">
+
+		<title>JasMiner</title>
+
+		<link rel="shortcut icon" href="assets/img/favicon.ico">
+		<link href="assets/css/bootstrap.min.css?v=3.4.0" rel="stylesheet">
+		<link href="assets/font-awesome/css/font-awesome.css" rel="stylesheet">
+		<link href="assets/css/animate.css" rel="stylesheet">
+		<link href="assets/css/style.css?v=2.2.0" rel="stylesheet">
+		<link href="assets/css/plugins/toastr/toastr.min.css" rel="stylesheet">
+		<style>
+			.logo[data-v-89e53104] {
+				background: url(assets/img/logo.svg) no-repeat 50%!important;
+				background-size: contain!important;
+				width: 116px;
+				height: 40px;
+				cursor: pointer
+			}
+		</style>
+	</head>
+
+	<body class="top-navigation">
+
+		<div id="wrapper">
+			<div id="page-wrapper" class="gray-bg">
+				<div class="row border-bottom white-bg">
+					<nav class="navbar navbar-static-top" role="navigation">
+						<div class="navbar-header">
+							<button aria-controls="navbar" aria-expanded="false" data-target="#navbar"
+								data-toggle="collapse" class="navbar-toggle collapsed" type="button">
+								<i class="fa fa-reorder"></i>
+							</button>
+							
+								<!-- <div class="logo"></div> -->
+							<a href="https:www.jasminer.com" class="">
+								<!-- <div class="logo"></div> -->
+								<img src="assets/img/JasMiner_logo.png" style="width: auto; height: 40px; margin: 5px; padding-left: 10px;">
+								</a>
+								
+						</div>
+						<div class="navbar-collapse collapse" id="navbar">
+							<ul class="nav navbar-nav">
+								<li class="active">
+									<a aria-expanded="false" role="button" href="index.html"> Dashboard</a>
+								</li>
+								<li class="dropdown">
+									<a aria-expanded="false" role="button" href="index.html#" class="dropdown-toggle"
+										data-toggle="dropdown"> Settings <span class="caret"></span></a>
+									<ul role="menu" class="dropdown-menu">
+										<li><a href="pools.html">Miner</a>
+										</li>
+										<li><a href="network.html">Ethernet</a>
+										</li>
+										<li><a href="administor.html">Admin</a>
+										</li>
+									</ul>
+								</li>
+								<li class="dropdown">
+									<a aria-expanded="false" role="button" href="index.html#" class="dropdown-toggle"
+										data-toggle="dropdown"> System <span class="caret"></span></a>
+									<ul role="menu" class="dropdown-menu">
+										<li><a href="log.html">Log</a>
+										</li>
+										<li><a href="upgrade.html">Upgrade</a>
+										</li>
+										<li><a href="self_check.html">Self-check</a>
+										</li>
+										<li><a href="reboot.html">Reboot</a>
+										</li>
+										<li><a href="reset.html">Reset</a>
+										</li>
+									</ul>
+								</li>
+
+							</ul>
+							<ul class="nav navbar-top-links navbar-right">
+								<li>
+									<a id="refresh-tip" onclick="auto_refresh()">
+										<i id="refresh-status" class="fa fa-refresh"></i>Auto Refresh: OFF
+									</a>
+								</li>
+							</ul>
+						</div>
+					</nav>
+				</div>
+
+
+
+				<div class="wrapper wrapper-content">
+					<div class="container" style="width: 100%;">
+						<div class="row">
+							<div class="col-lg-3">
+								<div class="ibox float-e-margins">
+									<div class="ibox-title">
+										<h5>Total Running Time</h5>
+									</div>
+									<div class="ibox-content">
+										<div class="row">
+											<div class="col-md-6" style="width: 100%;">
+												<h1 class="no-margins" id="sitetime" style="color: #bfa548;">0s</h1>
+												<div class="stat-percent font-bold text-navy"> <i
+														class="fa fa-clock-o"></i>
+												</div>
+												<div class="font-bold text-navy"><span id='t-time'></span>
+												</div>
+											</div>
+
+
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="col-lg-3">
+								<div class="ibox float-e-margins">
+									<div class="ibox-title">
+										<span class="label label-success pull-right"></span>
+										<h5>Network</h5>
+									</div>
+									<div class="ibox-content">
+										<h1 class="no-margins"><i class="fa fa-unlink" style="color: #bfa548;"
+												id="content-unlink"></i></h1>
+										<div class="stat-percent font-bold text-navy"> <i class="fa fa-globe"></i>
+										</div>
+										<div class="font-bold text-navy"><span id="network">Disconnect</span>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="col-lg-3">
+								<div class="ibox float-e-margins">
+									<div class="ibox-title">
+										<h5>Temp</h5>
+									</div>
+									<div class="ibox-content">
+										<h1 class="no-margins"><span id="temp_a">0/0</span></h1>
+										<div class="stat-percent font-bold text-navy"><i
+												class="fa fa-thermometer-2"></i>
+										</div>
+										<div class="font-bold text-navy">℃
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="col-lg-3">
+								<div class="ibox float-e-margins">
+									<div class="ibox-title">
+										<h5>Type</h5>
+									</div>
+									<div class="ibox-content">
+										<h1 class="no-margins"><span id="miner_type">None</span></h1>
+										<div class="stat-percent font-bold text-navy"><i class="fa fa-tags"></i>
+										</div>
+										<div class="font-bold text-navy"><span id="miner_version">Firmware: <strong>20260910-2</strong></span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+
+						<div class="row" id="hsrj">
+							<div class="col-lg-12">
+								<div class="ibox float-e-margins">
+									<div class="ibox-title">
+										<h5>Hashrate <i class="fa fa-info-circle text-muted" data-toggle="tooltip" data-placement="top" title="based on Accepted shares"></i></h5>
+										<div class="ibox-tools">
+											<a class="collapse-link">
+												<i class="fa fa-chevron-up"></i>
+											</a>
+										</div>
+									</div>
+									<div class="ibox-content">
+										<div class="row">
+											<div class="col-lg-9">
+												<div class="flot-chart">
+													<div class="flot-chart-content" id="flot-line-chart-multi"></div>
+												</div>
+											</div>
+											<div class="col-lg-3">
+												<ul class="stat-list">
+													<li>
+														<h2 class="no-margins"><span id="rt">0 HM/s</span></h2>
+														<small>Hashrate </small>
+														<div class="stat-percent">(RT)
+														</div>
+														<div class="progress progress-mini">
+															<div style="width: 100%;" class="progress-bar"></div>
+														</div>
+													</li>
+													<li>
+														<h2 class="no-margins "><span id="avg">0 HM/s</span></h2>
+														<small>Hashrate </small>
+														<div class="stat-percent">(AVG)
+														</div>
+														<div class="progress progress-mini">
+															<div style="width: 100%;" class="progress-bar"></div>
+														</div>
+													</li>
+													<li>
+														<h2 class="no-margins "><span id="rejectRate">0.00%</span></h2>
+														<small>Reject Rate</small>
+														<div class="stat-percent"><i
+																class="fa fa-exclamation-circle text-navy"></i>
+														</div>
+														<div class="progress progress-mini">
+															<div style="width: 100%;" class="progress-bar"></div>
+														</div>
+													</li>
+											</div>
+										</div>
+										<div class="hr-line-dashed dag-progress"></div>
+										<div class="active dag-progress" style="text-align: center;margin-bottom: 10px;"><strong>Dag
+												loading progress</strong></div>
+										<div class="progress progress-striped active dag-progress" style="text-align: center;">
+											<strong id="dag-percent"
+												style="text-align: center;position: absolute; color: #363636;">0%</strong>
+											<div id="dag-sch" style="width: 0%;background-color: #bfa548;"
+												aria-valuemax="100" aria-valuemin="0" aria-valuenow="75"
+												role="progressbar" class="progress-bar progress-bar-danger"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-lg-6">
+								<div class="ibox float-e-margins">
+									<div class="ibox-title">
+										<h5>Fan&nbsp;&nbsp;<i id="fan-status" class="fa fa-cog"></i></h5>
+										<div class="ibox-tools">
+											<a class="collapse-link">
+												<i class="fa fa-chevron-up"></i>
+											</a>
+										</div>
+									</div>
+									<div class="ibox-content">
+										<div class="row text-center">
+											<div class="col-lg-4">
+												<div id="fan_percent1" class="chart1 easypiechart inline"
+													data-percent="0%">
+													<strong><span class="easypie-text"
+															id="fan_percent1_per">0%</span></strong>
+												</div>
+												<div class="row"
+													style="margin: 2.5%;border-color: #e7eaec;border-style: none none solid none;border-width: 1px 0px;">
+													<span id="fan1">0</span>
+													<h5>Fan&nbsp;<span id="fan_c_1"></span>&nbsp;(Speed)</h5>
+												</div>
+											</div>
+											<div class="col-lg-4">
+												<div id="fan_percent2" class="chart2 easypiechart inline"
+													data-percent="0%">
+													<strong><span class="easypie-text"
+															id="fan_percent2_per">0%</span></strong>
+												</div>
+												<div class="row"
+													style="margin: 2.5%;border-color: #e7eaec;border-style: none none solid none;border-width: 1px 0px;">
+													<span id="fan2">0</span>
+													<h5>Fan&nbsp;<span id="fan_c_2"></span>&nbsp;(Speed)</h5>
+												</div>
+											</div>
+											<div class="col-lg-4">
+												<div id="fan_percent3" class="chart3 easypiechart inline" data-percent="0%">
+													<strong><span class="easypie-text" id="fan_percent3_per">0%</span></strong>
+												</div>
+												<div class="row"
+													style="margin: 2.5%;border-color: #e7eaec;border-style: none none solid none;border-width: 1px 0px;">
+													<span id="fan3">0</span>
+													<h5>Fan&nbsp;<span id="fan_c_3"></span>&nbsp;(Speed)</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div id="net_work_model" class="col-lg-6">
+								<div class="ibox float-e-margins">
+									<div class="ibox-title">
+										<h5>Network</h5>&nbsp;&nbsp;<i id="conn-type" class="fa fa-desktop"></i>
+										<div class="ibox-tools">
+											<a class="collapse-link">
+												<i class="fa fa-chevron-up"></i>
+											</a>
+										</div>
+									</div>
+									<div class="ibox-content">
+										<ul class="todo-list m-t small-list ui-sortable">
+											<li>
+												<small class="label label-primary col-lg-4 col-sm-4 col-md-4 col-xs-4"
+													style="margin-right: 2%;">Type</small>
+												<span class="m-l-xs" id="network_type">DHCP</span>
+
+											</li>
+											<li>
+												<small class="label label-primary col-lg-4 col-sm-4 col-md-4 col-xs-4"
+													style="margin-right: 2%;">MAC</small>
+												<span class="m-l-xs" id="network_mac"></span>
+
+											</li>
+											<li>
+												<small class="label label-primary col-lg-4 col-sm-4 col-md-4 col-xs-4"
+													style="margin-right: 2%;">IP</small>
+												<span class="m-l-xs" id="network_ip"></span>
+											</li>
+											<li>
+												<small class="label label-primary col-lg-4 col-sm-4 col-md-4 col-xs-4"
+													style="margin-right: 2%;">Netmask</small>
+												<span class="m-l-xs" id="network_netmask"></span>
+											</li>
+											<li>
+												<small class="label label-primary col-lg-4 col-sm-4 col-md-4 col-xs-4"
+													style="margin-right: 2%;">Gateway</small>
+												<span class="m-l-xs" id="network_gateway"></span>
+											</li>
+											<li>
+												<small class="label label-primary col-lg-4 col-sm-4 col-md-4 col-xs-4"
+													style="margin-right: 2%;">DNS1</small>
+												<span class="m-l-xs" id="network_dns1"></span>
+											</li>
+											<li>
+												<small class="label label-primary col-lg-4 col-sm-4 col-md-4 col-xs-4"
+													style="margin-right: 2%;">DNS2</small>
+												<span class="m-l-xs" id="network_dns2"></span>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+
+							<div id="equipment_sn_model" class="col-lg-3">
+								<div class="ibox float-e-margins">
+									<div class="ibox-title">
+										<h5>Equipment SN</h5>
+										<div class="ibox-tools">
+											<a class="collapse-link">
+												<i class="fa fa-chevron-up"></i>
+											</a>
+										</div>
+									</div>
+									<div class="ibox-content">
+										<ul class="todo-list m-t small-list ui-sortable">
+											<li>
+												<small class="label label-primary col-lg-4 col-sm-4 col-md-4 col-xs-4"
+													style="margin-right: 2%;">Machine</small>
+												<span class="m-l-xs" id="machine_sn"></span>
+							
+											</li>
+											<li>
+												<small class="label label-primary col-lg-4 col-sm-4 col-md-4 col-xs-4"
+													style="margin-right: 2%;">CtrlBoard</small>
+												<span class="m-l-xs" id="ctrlboard_sn"></span>
+							
+											</li>
+											<li>
+												<small class="label label-primary col-lg-4 col-sm-4 col-md-4 col-xs-4" style="margin-right: 2%;"
+													id="power_code">PowerCode</small>
+												<span class="m-l-xs" id="power_code"></span>
+											</li>
+											<li>
+												<small class="label label-primary col-lg-4 col-sm-4 col-md-4 col-xs-4"
+													style="margin-right: 2%;" id="hashboard_n_0">HashBoards</small>
+												<span class="m-l-xs" id="hashboard_sn_0"></span>
+											</li>
+											<li>
+												<small class="label label-primary col-lg-4 col-sm-4 col-md-4 col-xs-4"
+													style="margin-right: 2%; visibility: hidden;" id="hashboard_n_1">&nbsp;</small>
+												<span class="m-l-xs" id="hashboard_sn_1"></span>
+											</li>
+											<li>
+												<small class="label label-primary col-lg-4 col-sm-4 col-md-4 col-xs-4"
+													style="margin-right: 2%; visibility: hidden;" id="hashboard_n_2">&nbsp;</small>
+												<span class="m-l-xs" id="hashboard_sn_2"></span>
+											</li>
+											<li>
+												<small class="label label-primary col-lg-4 col-sm-4 col-md-4 col-xs-4"
+													style="margin-right: 2%; visibility: hidden;" id="hashboard_n_3">&nbsp;</small>
+												<span class="m-l-xs" id="hashboard_sn_3"></span>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+
+
+						<div class="row">
+							<div class="col-lg-12">
+								<div class="ibox float-e-margins">
+									<div class="ibox-title">
+										<h5>Pools</h5>
+										<div class="ibox-tools">
+											<a class="collapse-link">
+												<i class="fa fa-chevron-up"></i>
+											</a>
+										</div>
+									</div>
+									<div class="ibox-content">
+										<div class="row">
+											<div class="table-responsive">
+												<table class="table table-striped">
+													<thead>
+														<tr>
+															<th>Pool#</th>
+															<th>Group</th>
+															<th>URL</th>
+															<th>User</th>
+															<th>Status</th>
+															<th>Asic</th>
+															<th>Works</th>
+															<th>Accepted</th>
+															<th>Rejected</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr>
+															<th scope="row" id="pool0">1</th>
+													<td id="groupe0"></td>
+															<td id="url0"></td>
+															<td id="user0"></td>
+															<td id="status0"></td>
+															<td id="pool_asics0" class="tooltip-demo">
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="Asic0" id="p0a0"></p>
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="Asic1" id="p0a1"></p>
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="Asic2" id="p0a2"></p>
+															</td>
+															<td id="works0"></td>
+															<td id="accept0"></td>
+															<td id="reject0"></td>
+														</tr>
+														<tr>
+															<th scope="row" id="pool1">2</th>
+													<td id="groupe1"></td>
+															<td id="url1"></td>
+															<td id="user1"></td>
+															<td id="status1"></td>
+															<td id="pool_asics1" class="tooltip-demo">
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="Asic0" id="p1a0"></p>
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="Asic1" id="p1a1"></p>
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="Asic2" id="p1a2"></p>
+															</td>
+															<td id="works1"></td>
+															<td id="accept1"></td>
+															<td id="reject1"></td>
+														</tr>
+														<tr>
+															<th scope="row" id="pool2">3</th>
+													<td id="groupe2"></td>
+															<td id="url2"></td>
+															<td id="user2"></td>
+															<td id="status2"></td>
+															<td id="pool_asics2" class="tooltip-demo">
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="Asic0" id="p2a0"></p>
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="Asic1" id="p2a1"></p>
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="Asic2" id="p2a2"></p>
+															</td>
+															<td id="works2"></td>
+															<td id="accept2"></td>
+															<td id="reject2"></td>
+														</tr>
+														<tr>
+															<th scope="row" id="pool3">4</th>
+													<td id="groupe3"></td>
+															<td id="url3"></td>
+															<td id="user3"></td>
+															<td id="status3"></td>
+															<td id="pool_asics3" class="tooltip-demo">
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="Asic0" id="p3a0"></p>
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="Asic1" id="p3a1"></p>
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="Asic2" id="p3a2"></p>
+															</td>
+															<td id="works3"></td>
+															<td id="accept3"></td>
+															<td id="reject3"></td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+
+							<div class="col-lg-12">
+								<div class="ibox float-e-margins">
+									<div class="ibox-title">
+										<h5>Boards</h5>
+										<div class="ibox-tools">
+											<a class="collapse-link">
+												<i class="fa fa-chevron-up"></i>
+											</a>
+										</div>
+									</div>
+									<div class="ibox-content">
+										<div class="row">
+											<div class="table-responsive">
+												<table class="table table-striped">
+													<thead>
+														<tr>
+															<th>Board#</th>
+															<th>Asic Num</th>
+															<th>Freq (MHz)</th>
+															<th>Voltage (mV)</th>
+															<th>Hashrate <i class="fa fa-info-circle text-muted" data-toggle="tooltip" data-placement="top" title="Asics capacity"></i></th>
+															<th>Temp</th>
+															<th>Asic Status</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr id="board0">
+															<th scope="row">1</th>
+															<td id="asics0"></td>
+															<td id="freq0"></td>
+															<td id="volt0"></td>
+															<td id="rate0"></td>
+															<!--<td id="hw0"></td>-->
+															<td id="temp0"></td>
+															<td id="asic_stat0" class="tooltip-demo">
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="" id="b0a0"></p>
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="" id="b0a1"></p>
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="" id="b0a2"></p>
+															</td>
+														</tr>
+														<tr id="board1">
+															<th scope="row">2</th>
+															<td id="asics1"></td>
+															<td id="freq1"></td>
+															<td id="volt1"></td>
+															<td id="rate1"></td>
+															<!--<td id="hw1"></td>-->
+															<td id="temp1"></td>
+															<td id="asic_stat1" class="tooltip-demo">
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="" id="b1a0"></p>
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="" id="b1a1"></p>
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="" id="b1a2"></p>
+															</td>
+														</tr>
+														<tr id="board2">
+															<th scope="row">3</th>
+															<td id="asics2"></td>
+															<td id="freq2"></td>
+															<td id="volt2"></td>
+															<td id="rate2"></td>
+															<!--<td id="hw2"></td>-->
+															<td id="temp2"></td>
+															<td id="asic_stat2" class="tooltip-demo">
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="" id="b2a0"></p>
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="" id="b2a1"></p>
+																<p class="red-green-light" data-toggle="tooltip" data-placement="top" title="" id="b2a2"></p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+					</div>
+					<div class="footer">
+			</div>
+
+				</div>
+			</div>
+
+
+
+
+			<!-- Mainly scripts -->
+			<script src="assets/js/jquery-2.1.1.min.js"></script>
+			<script src="assets/js/bootstrap.min.js?v=3.4.0"></script>
+			<script src="assets/js/plugins/metisMenu/jquery.metisMenu.js"></script>
+			<script src="assets/js/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+
+			<!-- Custom and plugin javascript -->
+			<script src="assets/js/hplus.js?v=2.2.0"></script>
+			<script src="assets/js/plugins/pace/pace.min.js"></script>
+
+			<!-- Flot -->
+			<script src="assets/js/plugins/flot/jquery.flot.js"></script>
+			<script src="assets/js/plugins/flot/jquery.flot.tooltip.min.js"></script>
+			<script src="assets/js/plugins/flot/jquery.flot.resize.js"></script>
+			<script src="assets/js/plugins/flot/jquery.flot.pie.js"></script>
+
+			<!-- ChartJS-->
+			<script src="assets/js/plugins/chartJs/Chart.min.js"></script>
+
+			<!-- EayPIE -->
+			<script src="assets/js/plugins/easypiechart/jquery.easypiechart.js"></script>
+
+			<!-- Peity -->
+			<script src="assets/js/plugins/peity/jquery.peity.min.js"></script>
+
+			<!-- Peity demo -->
+			<!-- <script src="assets/js/demo/flot-demo.js"></script> -->
+
+			<!-- Toastr script -->
+			<script src="assets/js/plugins/toastr/toastr.min.js"></script>
+
+			<script>
+				refresh = false;
+				uptime_cont = 0;
+				hash_rate_line = [];
+				hash_rate_rt_line = [];
+				reject_rate_line = [];
+				miner_type_v = "";
+				miner_status = false;
+				uptime_status = false;
+				// The settings (get_pools.cgi) and the last status of the API.
+				settings = { asic_enabled_mask: 7 };
+				last_status = null;
+				// The LIVE assignment of the chips (API command "groups"): each chip's
+				// group, ETC switch included, and the active rank of each group.
+				live_groups = null;
+
+				$(document).ready(function() {
+					$('[data-toggle="tooltip"]').tooltip();
+					$("#equipment_sn_model").hide()
+					f_get_settings();
+					f_get_groups();
+					f_get_miner_status();
+					f_get_index();
+					siteTime();
+					fan_updata();
+					/* wlan_menu_(); wifi removed */
+
+				});
+
+				function siteTime() {
+					if (refresh) {
+						window.setTimeout("siteTime()", 1000);
+					}
+					var today = new Date()
+					document.getElementById("t-time").innerHTML = dateFormat("mm-dd-YYYY HH:MM:SS", today)
+				}
+
+				function upTime() {
+					if (refresh) {
+						window.setTimeout("upTime()", 1000);
+					}
+					var days = Math.floor(uptime_cont / (24 * 3600));
+					var leave = uptime_cont % (24 * 3600);
+					var hours = Math.floor(leave / (3600));
+					leave = leave % 3600;
+					var minutes = Math.floor(leave / 60);
+					var seconds = leave % 60;
+					var tmp = "";
+					if (days > 0) {
+						tmp += days + "d";
+					}
+					if (hours > 0) {
+						tmp += hours + "h";
+					}
+					if (minutes > 0) {
+						tmp += minutes + "m";
+					}
+					if (seconds > 0) {
+						tmp += seconds + "s";
+					}
+					document.getElementById("sitetime").innerHTML = tmp
+					if (uptime_status){
+						uptime_cont++
+					}
+				}
+
+				function dateFormat(fmt, date) {
+					let ret;
+					const opt = {
+						"Y+": date.getFullYear().toString(),
+						"m+": (date.getMonth() + 1).toString(),
+						"d+": date.getDate().toString(),
+						"H+": date.getHours().toString(),
+						"M+": date.getMinutes().toString(),
+						"S+": date.getSeconds().toString()
+					};
+					for (let k in opt) {
+						ret = new RegExp("(" + k + ")").exec(fmt);
+						if (ret) {
+							fmt = fmt.replace(ret[1], (ret[1].length == 1) ? (opt[k]) : (opt[k].padStart(ret[1].length, "0")))
+						};
+					};
+					return fmt;
+				}
+
+				function auto_refresh() {
+					if (refresh) {
+						refresh = false;
+						$('#refresh-status').removeClass('fa-spin');
+						$('#refresh-tip').contents().last().replaceWith(" Auto Refresh: OFF");
+					} else {
+						refresh = true;
+						$('#refresh-status').addClass('fa-spin');
+						$('#refresh-tip').contents().last().replaceWith(" Auto Refresh: OPEN");
+						// f_get_message();
+						f_get_settings();
+						f_get_groups();
+						f_get_miner_status();
+						f_get_index();
+						siteTime();
+						if (uptime_cont != 0) {
+							upTime();
+						}
+					}
+				}
+
+				function conn_type(ctype){
+					if (ctype == "WLAN") {
+						$('#conn-type').removeClass('fa-desktop');
+						$('#conn-type').addClass('fa-wifi');
+					}else{
+						$('#conn-type').removeClass('fa-wifi');
+						$('#conn-type').addClass('fa-desktop');
+					}
+				}
+
+				// THE SETTINGS (jasminer.json): the four configured pools and the
+				// enabled chips.
+				function f_get_settings() {
+					$.ajax({
+						url: '/cgi-bin/get_pools.cgi',
+						type: 'GET',
+						dataType: 'json',
+						timeout: 30000,
+						cache: false,
+						success: function(data) {
+							settings = data || settings;
+							if (last_status) {
+								show_pools(last_status);
+							}
+						}
+					});
+				}
+
+				function chip_enabled(asic) {
+					var mask = parseInt(settings.asic_enabled_mask, 10);
+					return isNaN(mask) || (mask >> asic & 1) === 1;
+				}
+
+				// A value of the API as text, "" when absent.
+				function text_of(v) {
+					return v === undefined || v === null ? "" : String(v);
+				}
+
+				// Temp column, one value per chip, "disabled" for a chip turned off.
+				function format_temps(board) {
+					var values = [];
+					for (var asic = 0; asic < 3; asic++) {
+						values.push(chip_enabled(asic) ? (text_of(board["asic" + asic + "_temp"]) || "-") : "disabled");
+					}
+					return values.join("-");
+				}
+
+				// Freq and Voltage columns, one value per chip: the frequency the
+				// firmware applies (asicN_freq when within [270, 635] MHz, otherwise
+				// freq, otherwise the clock of the work mode: core/power.c) and the
+				// core voltage measured at the last round (asicN_rail0 of the API).
+				function chip_freq(asic) {
+					var f = parseInt(settings["asic" + asic + "_freq"], 10);
+					if (isNaN(f) || f < 270 || f > 635) {
+						f = parseInt(settings.freq, 10);
+						if (isNaN(f)) {
+							f = { "1": 500, "3": 520, "4": 540 }[String(settings.work_pattern)] || 510;
+						}
+					}
+					return f;
+				}
+
+				function format_freqs() {
+					var values = [];
+					for (var asic = 0; asic < 3; asic++) {
+						values.push(chip_enabled(asic) ? chip_freq(asic) : "disabled");
+					}
+					return values.join("-");
+				}
+
+				function format_volts(board) {
+					var values = [];
+					for (var asic = 0; asic < 3; asic++) {
+						if (!chip_enabled(asic)) {
+							values.push("disabled");
+							continue;
+						}
+						var v = parseInt(board["asic" + asic + "_rail0"], 10);
+						values.push(v > 0 ? v : "?");
+					}
+					return values.join("-");
+				}
+
+				function f_get_groups() {
+					$.ajax({
+						url: '/cgi-bin/get_groups.cgi',
+						type: 'GET',
+						dataType: 'json',
+						timeout: 30000,
+						cache: false,
+						success: function(data) {
+							live_groups = (data && data.asic_pool_group) ? data : null;
+							if (last_status) {
+								show_pools(last_status);
+							}
+						}
+					});
+				}
+
+				// The pool a chip mines on: 2 x group + active rank of the group.
+				function pool_of_asic(asic) {
+					if (!live_groups) {
+						return -1;
+					}
+					var g = parseInt(String(live_groups.asic_pool_group).split(",")[asic], 10);
+					if (isNaN(g)) {
+						return -1;
+					}
+					var r = live_groups.active ? parseInt(live_groups.active[g], 10) : 0;
+					return g * 2 + (isNaN(r) ? 0 : r);
+				}
+
+				// "Asic" column: an orange dot for each chip mining on this pool.
+				function render_pool_asics(row, pool_index) {
+					for (var a = 0; a < 3; a++) {
+						var el = document.getElementById("p" + row + "a" + a);
+						if (!el) {
+							continue;
+						}
+						var actif = pool_index >= 0 && chip_enabled(a) && pool_of_asic(a) === pool_index;
+						el.style.backgroundColor = actif ? "#bfa548" : "";
+					}
+				}
+
+				// THE POOLS TABLE: the four slots of the settings, two per group
+				// ("pools" and "pools2"), each with the statistics the API gives
+				// for it. The API numbers its pools 0 to 3 in slot order; matching
+				// them by url would fail when two slots share an address.
+				function show_pools(data) {
+					var api = data && data.pools && data.pools.pool ? data.pools.pool : [];
+					var slots = [];
+					[settings.pools, settings.pools2].forEach(function (list, g) {
+						for (var r = 0; r < 2; r++) {
+							var p = list && list[r];
+							if (p && (p.url || p.user)) {
+								slots.push({ index: 2 * g + r, name: "Group " + (g + 1) + (r ? " Backup" : " Main"),
+								             url: p.url || "", user: p.user || "" });
+							}
+						}
+					});
+					for (var i = 0; i < 4; i++) {
+						var slot = slots[i];
+						var stats = null;
+						for (var k = 0; slot && k < api.length; k++) {
+							if (api[k] && api[k].pool === slot.index) {
+								stats = api[k];
+							}
+						}
+						$("#pool" + i).closest("tr").toggle(!!slot);
+						$("#pool" + i).text(slot ? slot.index + 1 : "");
+						$("#groupe" + i).text(slot ? slot.name : "");
+						$("#url" + i).text(slot ? slot.url : "");
+						$("#user" + i).text(slot ? slot.user : "");
+						$("#status" + i).text(slot ? (text_of(stats && stats.status) || "Standby") : "");
+						$("#works" + i).text(text_of(stats && stats.works));
+						$("#accept" + i).text(text_of(stats && stats.accept));
+						$("#reject" + i).text(text_of(stats && stats.reject));
+						render_pool_asics(i, slot ? slot.index : -1);
+					}
+				}
+
+				function fan_updata() {
+					$('.chart1').easyPieChart({
+						barColor: '#bfa548',
+						//                scaleColor: false,
+						scaleLength: 8,
+						lineWidth: 6,
+						size: 170
+					});
+
+					$('.chart2').easyPieChart({
+						barColor: '#bfa548',
+						//                scaleColor: false,
+						scaleLength: 8,
+						lineWidth: 6,
+						size: 170,
+
+					});
+
+					$('.chart3').easyPieChart({
+						barColor: '#bfa548',
+						//                scaleColor: false,
+						scaleLength: 8,
+						lineWidth: 6,
+						size: 170,
+
+					});
+
+					$('.chart4').easyPieChart({
+						barColor: '#bfa548',
+						//                scaleColor: false,
+						scaleLength: 8,
+						lineWidth: 6,
+						size: 170,
+
+					});
+
+				}
+
+				function f_get_miner_status() {
+					if (refresh) {
+						window.setTimeout("f_get_miner_status()", 10000);
+					}
+					$.ajax({
+						url: '/cgi-bin/minerStatus_all.cgi',
+						type: 'GET',
+						dataType: 'json',
+						timeout: 30000,
+						cache: false,
+						success: function(data) {
+							try {
+								last_status = data;
+								miner_type_v = data.summary.miner
+								if (miner_type_v.includes("JASMINER")) {
+									miner_type_v = miner_type_v.slice(9);
+								}
+								if (data.summary.rt != "0.00 MH/s") {
+									miner_status = true;
+								}
+								let datediff = data.summary.uptime;
+								if (datediff != "") {
+									uptime_status = true;
+									if (uptime_cont == 0) {
+										upTime();
+									}
+									uptime_cont = datediff;
+									if (!refresh) {
+										upTime();
+									}
+									dag_time(datediff)
+								}
+								$("#miner_type").html(miner_type_v);
+								// miner_type_v = data.summary.miner
+								$("#rt").html(data.summary.rt);
+								$("#avg").html(data.summary.avg);
+								// console.log(data.summary.avg);
+								$("#rejectRate").html(data.summary.rejectRate + "%");
+								$("#network").html(data.summary.network);
+								if (data.summary.network == 'connected') {
+									$('#content-unlink').removeClass('fa-unlink');
+									$('#content-unlink').addClass('fa-link');
+								}
+								$("#temp_a").html(data.summary.temp_min + "/" + data.summary.temp_max);
+								
+								dag_time(data.summary.dag_time)
+
+								if (data.summary.machine_sn == "") {
+									$("#equipment_sn_model").hide()
+									$("#net_work_model").attr("class", "col-lg-6")
+								} else {
+									$("#equipment_sn_model").show()
+									$("#net_work_model").attr("class", "col-lg-3")
+								}
+								$("#machine_sn").html(data.summary.machine_sn)
+								$("#ctrlboard_sn").html(data.summary.ctrlboard_sn)
+								hashboard_len = Object.keys(data.summary.hashboard_sn).length
+								for (var i = 0; i < 5; i++) {
+									if (i < hashboard_len) {
+										// $("#hashboard_n_" + i).html("Hashboard " + (i + 1))
+										$("#hashboard_sn_" + i).html(data.summary.hashboard_sn['sn_' + i])
+									}
+								}
+
+								
+								fan_num = 0
+								if (data.boards.fan1 != 0){
+									fan_num += 1
+									$("#fan"+ fan_num).html(data.boards.fan1)
+									$("#fan_percent" + fan_num + "_per").html(data.boards.fan_percent1 + "%")
+									$('.chart' + fan_num).data('easyPieChart').update(data.boards.fan_percent1); 
+									$("#fan_c_" + fan_num).html(1)
+								}
+								if (data.boards.fan2 != 0){
+									fan_num += 1
+									$("#fan" + fan_num).html(data.boards.fan2)
+									$("#fan_percent" + fan_num + "_per").html(data.boards.fan_percent2 + "%")
+									$('.chart' + fan_num).data('easyPieChart').update(data.boards.fan_percent2);
+									$("#fan_c_" + fan_num).html(2)
+								}
+								if (data.boards.fan3 != 0) {
+									fan_num += 1
+									$("#fan" + fan_num).html(data.boards.fan3)
+									$("#fan_percent" + fan_num + "_per").html(data.boards.fan_percent3 + "%")
+									$('.chart' + fan_num).data('easyPieChart').update(data.boards.fan_percent3);
+									$("#fan_c_" + fan_num).html(3)
+								}
+								if (data.boards.fan4 != 0) {
+									fan_num += 1
+									$("#fan" + fan_num).html(data.boards.fan4)
+									$("#fan_percent" + fan_num + "_per").html(data.boards.fan_percent4 + "%")
+									$('.chart' + fan_num).data('easyPieChart').update(data.boards.fan_percent4);
+									$("#fan_c_" + fan_num).html(4)
+								}
+								if (data.boards.fan1 > 0 || data.boards.fan2 > 0 || data.boards.fan3 > 0 || data.boards.fan4 > 0) {
+									$('#fan-status').addClass('fa-spin');
+								} else {
+									$('#fan-status').removeClass('fa-spin');
+								}
+								// if (data.summary.version.indexOf('X4') {
+								// 	var fan_module = document.getElementById("fan_module")
+								// 	fan_module.display = "none"
+								// } else {
+								// 	$("#fan1").html(data.boards.fan1)
+								// 	$("#fan_percent1_per").html(data.boards.fan_percent1 + "%")
+								// 	$('.chart1').data('easyPieChart').update(data.boards.fan_percent1);
+								// 	$("#fan2").html(data.boards.fan2)
+								// 	$("#fan_percent2_per").html(data.boards.fan_percent2 + "%")
+								// 	$('.chart2').data('easyPieChart').update(data.boards.fan_percent2);
+								// 	$("#fan3").html(data.boards.fan3)
+								// 	$("#fan_percent3_per").html(data.boards.fan_percent3 + "%")
+								// 	$('.chart3').data('easyPieChart').update(data.boards.fan_percent3);
+								// 	if (data.boards.fan1> 0 & data.boards.fan2 > 0 & data.boards.fan3 > 0) {
+								// 		$('#fan-status').addClass('fa-spin');
+								// 	} else {
+								// 		$('#fan-status').removeClass('fa-spin');
+								// 	}
+								// }
+								show_pools(data);
+								if (refresh) {
+									f_get_settings();
+									f_get_groups();
+								}
+								// hashboard
+								for (var i = 0; i < 3; i++) {
+									if (i < data.boards.board_num) {
+										$("#asics" + i).html(data.boards.board[i].asics)
+										$("#freq" + i).html(format_freqs())
+										$("#volt" + i).html(format_volts(data.boards.board[i]))
+										$("#temp" + i).html(format_temps(data.boards.board[i]))
+										$("#rate" + i).html(data.boards.board[i].rate)
+										$("#hw" + i).html(data.boards.board[i].hw)
+										for (var k = 0; k < 3; k++) {
+											var asic = document.getElementById("b" + i + "a" + k)
+											if (data.boards.board[i].asic_stat[k] == 'O') {
+												asic.style.backgroundColor = "#bfa548"
+												var asic_str = data.boards.board[i].asic_sn["asic" + k]
+												if (asic_str.indexOf("_") > 0) {
+													asic.title = asic_str.split("_")[1]
+												} 
+											} else {
+												asic.style.backgroundColor = "#fff"
+											}
+										}
+									} else {
+										var board = document.getElementById("board" + i);
+										board.style.display = "none";
+									}
+								}
+								if (data.hashline.hashrate_line){
+									var hashrate_arr1 = data.avg_hashline.avg_hashrate_line.split(";").filter(function(e){return e.indexOf(",")>=0;});
+									var hashrate_arr2 = new Array(hashrate_arr1.length);
+									for (var i = 0; i < hashrate_arr1.length; i++) {
+										var hashrate_temp = new Array(2);
+										hashrate_temp = hashrate_arr1[i].split(",").map(Number);;
+										hashrate_arr2[i] = new Array(hashrate_temp.length);
+										for (var j = 0; j < hashrate_temp.length; j++) {
+											if (j == 0) {
+												hashrate_arr2[i][j] = hashrate_temp[j] * 1000;
+											} else {
+												hashrate_arr2[i][j] = hashrate_temp[j];
+											}
+										}
+									}
+									hash_rate_line = hashrate_arr2;
+
+									var hashrate_rt_arr1 = data.hashline.hashrate_line.split(";").filter(function(e){return e.indexOf(",")>=0;});
+									var hashrate_rt_arr2 = new Array(hashrate_rt_arr1.length);
+									for (var i = 0; i < hashrate_rt_arr1.length; i++) {
+										var hashrate_rt_temp = new Array(2);
+										hashrate_rt_temp = hashrate_rt_arr1[i].split(",").map(Number);;
+										hashrate_rt_arr2[i] = new Array(hashrate_rt_temp.length);
+										for (var j = 0; j < hashrate_rt_temp.length; j++) {
+											if (j == 0) {
+												hashrate_rt_arr2[i][j] = hashrate_rt_temp[j] * 1000;
+											} else {
+												hashrate_rt_arr2[i][j] = hashrate_rt_temp[j];
+											}
+
+										}
+									}
+									hash_rate_rt_line = hashrate_rt_arr2;
+
+									var rejectrate_arr1 = data.rejectline.reject_rate_line.split(";").filter(function(e){return e.indexOf(",")>=0;});
+									var rejectrate_arr2 = new Array(rejectrate_arr1.length);
+									for (var i = 0; i < rejectrate_arr1.length; i++) {
+										var rejectrate_temp = new Array(2);
+										rejectrate_temp = rejectrate_arr1[i].split(",").map(Number);
+										rejectrate_arr2[i] = new Array(rejectrate_temp.length);
+										for (var j = 0; j < rejectrate_temp.length; j++) {
+											rejectrate_arr2[i][j] = rejectrate_temp[j];
+											if (j == 0) {
+												rejectrate_arr2[i][j] = rejectrate_temp[j] * 1000;
+											} else {
+												rejectrate_arr2[i][j] = rejectrate_temp[j];
+											}
+
+										}
+									}
+									reject_rate_line = rejectrate_arr2;
+									doPlot("right");
+								}
+								
+							} catch (err) {
+								toastr.warning('Data not ready, Wait for seconds')
+							}
+						},
+						error: function() {
+							// if (uptime_cont > 0){
+							// 	location.reload(true);
+							// }
+							uptime_status = false;
+							// alert('Ajax Error');
+							// toastr.error('Ops, The server returned an error!')
+						}
+					});
+				}
+
+				function status_tips() {
+					var className = $('#wifi-status').attr('class');
+					if (className.indexOf('fa-unlink')) {
+						layer.tips('Disconnection', $('#wifi-status-tip'), {
+							style: ['background-color:#bfa548; color:#fff', '#bfa548'],
+							maxWidth: 185,
+							time: 3
+						});
+					}
+
+				}
+				toastr.options = {
+					"closeButton": false,
+					"debug": false,
+					"progressBar": false,
+					"positionClass": "toast-top-center",
+					"onclick": null,
+					"showDuration": "200",
+					"hideDuration": "1000",
+					"timeOut": "2000",
+					"extendedTimeOut": "500",
+					"showEasing": "swing",
+					"hideEasing": "linear",
+					"showMethod": "fadeIn",
+					"hideMethod": "fadeOut"
+				}
+
+
+
+				function euroFormatter(v, axis) {
+					return v.toFixed(axis.tickDecimals) + "%";
+				}
+
+				function euroFormatter2(v, axis) {
+					return v.toFixed(axis.tickDecimals) + "MH/s";
+				}	
+				// :%S  -%Ss
+				function doPlot(position) {
+					$.plot($("#flot-line-chart-multi"), [{
+						data: hash_rate_rt_line,
+						label: "Hashrate(RT)"
+					},{
+						data: hash_rate_line,
+						label: "Hashrate(AVG)"
+					}, {
+						data: reject_rate_line,
+						label: "Reject Rate",
+						yaxis: 2
+					}], {
+						xaxes: [{
+							mode: 'time',
+							timeformat: '%H:%M',
+							// minTickSize: [10, "minute"]
+						}],
+						yaxes: [{
+							min: 0,
+							ticks: 5,
+							tickDecimals: 2,
+							tickFormatter: euroFormatter2,
+						}, {
+							// align if we are to the right
+							alignTicksWithAxis: position == "right" ? 1 : null,
+							tickDecimals: 2,
+							ticks: 5,
+							min: 0,
+							max: 100,
+							position: position,
+							tickFormatter: euroFormatter
+						}],
+						legend: {
+							position: 'sw'
+						},
+						colors: ["#3EB3F2", "#dcbc53", "#d03b3e"],
+						grid: {
+							color: "#999999",
+							clickable: true,
+							tickColor: "#D4D4D4",
+							borderWidth: 0,
+							hoverable: true //IMPORTANT! this is needed for tooltip to work,
+
+						},
+						tooltip: true,
+						tooltipOpts: {
+							content: "%s %x is %y",
+							xDateFormat: "%Hh-%Mm",
+
+							onHover: function(flotItem, $tooltipEl) {
+								// console.log(flotItem, $tooltipEl);
+							}
+						}
+
+					});
+				}
+
+				$("button").click(function() {
+					doPlot($(this).text());
+				});
+
+				function f_get_index() {
+					if (refresh) {
+						window.setTimeout("f_get_index()", 5000);
+					}
+					$.ajax({
+						url: '/cgi-bin/index.cgi',
+						type: 'GET',
+						dataType: 'json',
+						timeout: 30000,
+						cache: false,
+						success: function(data) {
+							try {
+								if (miner_type_v == "") {
+                                                                        var fallback_type = "";
+                                                                        if (data && data.summary && data.summary.miner) {
+                                                                               fallback_type = data.summary.miner;
+                                                                        } else if (data && data.minertype) {
+                                                                               fallback_type = data.minertype;
+                                                                        }
+                                                                        if (fallback_type && fallback_type.includes("JASMINER")) {
+                                                                               fallback_type = fallback_type.slice(9);
+                                                                        }
+                                                                        if (fallback_type) {
+                                                                               miner_type_v = fallback_type;
+                                                                        }
+                                                                }
+								$("#miner_type").html(miner_type_v);
+								conn_type(data.conn_type)
+								$("#network_type").html(data.nettype);
+								$("#network_mac").html(data.macaddr);
+								$("#network_ip").html(data.ipaddress);
+								$("#network_netmask").html(data.netmask);
+								$("#network_gateway").html(data.gateway);
+								$("#network_dns1").html(data.dns1);
+								$("#network_dns2").html(data.dns2);
+							} catch (err) {
+								toastr.warning(
+									'Invalid system and miner configuration file. Edit manually or reset to default.'
+									)
+							}
+						},
+						error: function() {
+							// toastr.error('Ajax Error', 'The server returned an error!')
+						}
+					});
+				}
+				// dag
+				function dag_time(dag) {
+
+					var dag_sch_time = document.getElementById("dag-sch");
+
+					if (miner_status) {
+						dag_sch_time.style['width'] = "100%"
+						$("#dag-percent").html("100%");
+						
+						$(".dag-progress").hide();
+					} else {
+						dag_sch_time.style['width'] = dag + "%"
+						$("#dag-percent").html(dag + "%");
+					}
+
+
+				}
+
+				function wlan_menu_() {
+						$.ajax({
+							url: '/cgi-bin/get_miner_type.cgi',
+							type: 'GET',
+							dataType: 'json',
+							timeout: 30000,
+							cache: false,
+							success: function (data) {
+								try {
+									miner_type_v = data.minertype.split(' ').slice(-1)[0];
+									if (miner_type_v == "X16-P") {
+										$("#wlan_menu").hide();
+									} else {
+										$("#wlan_menu").show();
+									}
+								} catch (err) {
+								}
+							},
+							error: function () {
+							}
+						});
+					}
+			</script>
+
+	</body>
+
+</html>

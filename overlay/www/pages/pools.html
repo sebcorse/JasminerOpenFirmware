@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="renderer" content="webkit">
+
+	<title>JasMiner</title>
+
+	<link rel="shortcut icon" href="assets/img/favicon.ico">
+	<link href="assets/css/bootstrap.min.css?v=3.4.0" rel="stylesheet">
+	<link href="assets/font-awesome/css/font-awesome.css" rel="stylesheet">
+	<link href="assets/css/animate.css" rel="stylesheet">
+	<link href="assets/css/style.css?v=2.2.0" rel="stylesheet">
+
+	<!-- Morris -->
+	<link href="assets/css/plugins/morris/morris-0.4.3.min.css" rel="stylesheet">
+
+	<!-- Gritter -->
+	<link href="assets/js/plugins/gritter/jquery.gritter.css" rel="stylesheet">
+
+	<link href="assets/js/plugins/layer/skin/layer.css" rel="stylesheet">
+	<link href="assets/css/plugins/toastr/toastr.min.css" rel="stylesheet">
+</head>
+
+<body class="top-navigation">
+
+	<div id="wrapper">
+		<div id="page-wrapper" class="gray-bg">
+			<div class="row border-bottom white-bg">
+				<nav class="navbar navbar-static-top" role="navigation">
+					<div class="navbar-header">
+						<button aria-controls="navbar" aria-expanded="false" data-target="#navbar"
+							data-toggle="collapse" class="navbar-toggle collapsed" type="button">
+							<i class="fa fa-reorder"></i>
+						</button>
+						<a href="index.html#" class=""><img src="assets/img/JasMiner_logo.png"
+								style="width: auto; height: 40px; margin: 5px; padding-left: 10px;"></a>
+					</div>
+					<div class="navbar-collapse collapse" id="navbar">
+						<ul class="nav navbar-nav">
+							<li class="active">
+								<a aria-expanded="false" role="button" href="index.html"> Dashboard</a>
+							</li>
+							<li class="dropdown">
+								<a aria-expanded="false" role="button" href="index.html#" class="dropdown-toggle"
+									data-toggle="dropdown"> Settings <span class="caret"></span></a>
+								<ul role="menu" class="dropdown-menu">
+									<li><a href="pools.html">Miner</a>
+									</li>
+									<li><a href="network.html">Ethernet</a>
+									</li>
+									<li><a href="administor.html">Admin</a>
+								</ul>
+							</li>
+							<li class="dropdown">
+								<a aria-expanded="false" role="button" href="index.html#" class="dropdown-toggle"
+									data-toggle="dropdown"> System <span class="caret"></span></a>
+								<ul role="menu" class="dropdown-menu">
+										<li><a href="log.html">Log</a>
+										</li>
+										<li><a href="upgrade.html">Upgrade</a>
+										</li>
+										<li><a href="self_check.html">Self-check</a>
+										</li>
+										<li><a href="reboot.html">Reboot</a>
+										</li>
+										<li><a href="reset.html">Reset</a>
+										</li>
+									</ul>
+							</li>
+						</ul>
+					</div>
+				</nav>
+			</div>
+			<div class="wrapper wrapper-content">
+				<div class="container" style="width: 100%;">
+					<div class="row">
+						<div class="col-lg-12">
+							<div class="ibox float-e-margins">
+								<div class="ibox-title">
+									<h5>Miner</h5>
+								</div>
+								<div class="ibox-content">
+									<form method="get" class="form-horizontal">
+								<h3>Group 1</h3>
+								<div class="pool-group">
+								<div class="row">
+									<div class="col-md-6">
+										<h4 class="m-t-none">Main Pool</h4>
+										<p class="text-muted pool-desc">Serves this group&rsquo;s ASICs by default.</p>
+										<label class="m-t-xxs m-b-xs">URL</label>
+										<input type="text" class="form-control" id="inputURL1">
+										<label class="m-t-sm m-b-xs">Worker</label>
+										<div class="input-group"><span class="input-group-addon"><i class="fa fa-user"></i></span>
+											<input type="text" class="form-control" id="inputWorker1">
+										</div>
+										<label class="m-t-sm m-b-xs">Password</label>
+										<div class="input-group"><span class="input-group-addon"><i class="fa fa-lock"></i></span>
+											<input type="password" class="form-control" name="password" id="inputPassword1">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<h4 class="m-t-none">Backup Pool</h4>
+										<p class="text-muted pool-desc">Stays connected at all times. Takes over if the main pool goes silent for more than 120&nbsp;s, without restarting the miner, and hands back as soon as it responds again.</p>
+										<label class="m-t-xxs m-b-xs">URL</label>
+										<input type="text" class="form-control" id="inputURL2">
+										<label class="m-t-sm m-b-xs">Worker</label>
+										<div class="input-group"><span class="input-group-addon"><i class="fa fa-user"></i></span>
+											<input type="text" class="form-control" id="inputWorker2">
+										</div>
+										<label class="m-t-sm m-b-xs">Password</label>
+										<div class="input-group"><span class="input-group-addon"><i class="fa fa-lock"></i></span>
+											<input type="password" class="form-control" name="password" id="inputPassword2">
+										</div>
+									</div>
+								</div>
+							</div>
+							<h3>Group 2</h3>
+							<div class="pool-group">
+								<div class="row">
+									<div class="col-md-6">
+										<h4 class="m-t-none">Main Pool</h4>
+										<p class="text-muted pool-desc">Serves this group&rsquo;s ASICs by default.</p>
+										<label class="m-t-xxs m-b-xs">URL</label>
+										<input type="text" class="form-control" id="inputURL3">
+										<label class="m-t-sm m-b-xs">Worker</label>
+										<div class="input-group"><span class="input-group-addon"><i class="fa fa-user"></i></span>
+											<input type="text" class="form-control" id="inputWorker3">
+										</div>
+										<label class="m-t-sm m-b-xs">Password</label>
+										<div class="input-group"><span class="input-group-addon"><i class="fa fa-lock"></i></span>
+											<input type="password" class="form-control" name="password" id="inputPassword3">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<h4 class="m-t-none">Backup Pool</h4>
+										<p class="text-muted pool-desc">Stays connected at all times. Takes over if the main pool goes silent for more than 120&nbsp;s, without restarting the miner, and hands back as soon as it responds again.</p>
+										<label class="m-t-xxs m-b-xs">URL</label>
+										<input type="text" class="form-control" id="inputURL4">
+										<label class="m-t-sm m-b-xs">Worker</label>
+										<div class="input-group"><span class="input-group-addon"><i class="fa fa-user"></i></span>
+											<input type="text" class="form-control" id="inputWorker4">
+										</div>
+										<label class="m-t-sm m-b-xs">Password</label>
+										<div class="input-group"><span class="input-group-addon"><i class="fa fa-lock"></i></span>
+											<input type="password" class="form-control" name="password" id="inputPassword4">
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="hr-line-dashed"></div>
+							<h3>ASIC Assignment</h3>
+							<p class="text-muted m-t-n-sm">
+								Which pool group feeds each chip. Two different groups let you
+								mine two coins at the same time. The coin is not a setting: it is
+								deduced from the block height announced by the pool.
+							</p>
+							<div class="form-group">
+								<label class="col-sm-2 control-label">ASIC 0</label>
+								<div class="col-sm-9 m-b">
+									<select class="form-control" id="asic0_group">
+										<option value="0">Group 1</option>
+										<option value="1">Group 2</option>
+									</select>
+								</div>
+								<label class="col-sm-2 control-label">ASIC 1</label>
+								<div class="col-sm-9 m-b">
+									<select class="form-control" id="asic1_group">
+										<option value="0">Group 1</option>
+										<option value="1">Group 2</option>
+									</select>
+								</div>
+								<label class="col-sm-2 control-label">ASIC 2</label>
+								<div class="col-sm-9 m-b">
+									<select class="form-control" id="asic2_group">
+										<option value="0">Group 1</option>
+										<option value="1">Group 2</option>
+									</select>
+								</div>
+							</div>
+							<div class="hr-line-dashed"></div>
+										<h3>Advanced</h3>
+										<div class="form-group">
+											<label class="col-sm-2 control-label">Work Mode</label>
+
+											<div class="col-sm-9">
+												<select class="form-control m-b" name="account" id="work_pattern">
+													<option value="1">Efficiency</option>
+													<option value="2">Balance</option>
+													<option value="3">Performance</option>
+													<option value="4">Performance Ultra</option>
+													<option value="custom">Custom</option>
+												</select>
+											</div>
+											<label class="col-sm-2 control-label">ASIC Tuning</label>
+
+											<div class="col-sm-9">
+												<div class="table-responsive">
+													<table class="table table-bordered m-b" id="asic_tuning">
+														<thead>
+															<tr>
+																<th>ASIC</th>
+																<th>Enabled</th>
+																<th>Clock (MHz)</th>
+																<th>Core Voltage (mV)</th>
+															</tr>
+														</thead>
+														<tbody>
+															<tr>
+																<td>0</td>
+																<td class="text-center"><input type="checkbox" id="asic0_enabled" checked></td>
+																<td><input type="number" class="form-control" id="asic0_freq" min="300" max="550" step="1"></td>
+																<td><input type="number" class="form-control" id="asic0_rail0" min="800" max="900" step="5"></td>
+															</tr>
+															<tr>
+																<td>1</td>
+																<td class="text-center"><input type="checkbox" id="asic1_enabled" checked></td>
+																<td><input type="number" class="form-control" id="asic1_freq" min="300" max="550" step="1"></td>
+																<td><input type="number" class="form-control" id="asic1_rail0" min="800" max="900" step="5"></td>
+															</tr>
+															<tr>
+																<td>2</td>
+																<td class="text-center"><input type="checkbox" id="asic2_enabled" checked></td>
+																<td><input type="number" class="form-control" id="asic2_freq" min="300" max="550" step="1"></td>
+																<td><input type="number" class="form-control" id="asic2_rail0" min="800" max="900" step="5"></td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<span class="help-block m-b">A work mode gives every chip the same clock and core voltage; changing one value makes it Custom. Every chip has its own regulator (800&ndash;900&nbsp;mV): lower a chip that mines without errors, keep the weaker ones higher. At least one ASIC stays enabled.</span>
+											</div>
+											<label class="col-sm-2 control-label">Bank Acceptance</label>
+
+											<div class="col-sm-9">
+												<select class="form-control m-b" id="memory_bank_accept">
+													<option value="tolerant">Tolerant (default)</option>
+													<option value="original">Original</option>
+												</select>
+												<span class="help-block m-b">Which banks the memory test keeps after repair. Tolerant also keeps the banks left with a few imperfect rows: every ALU still reaches them, so they are safe to use. Original keeps only the perfect banks, as the stock firmware does. The difference is usually one or two banks per chip.</span>
+											</div>
+											<label class="col-sm-2 control-label">ETC Switch</label>
+
+											<div class="col-sm-9">
+												<div class="row">
+													<div class="col-sm-3">
+														<div class="input-group">
+															<input type="number" class="form-control" id="etc_switch_threshold" min="0" max="100" step="1">
+															<span class="input-group-addon">%</span>
+														</div>
+													</div>
+												</div>
+												<span class="help-block m-b">Expected error rate from which a chip moves to ETC. When a chip&rsquo;s memory cannot hold the whole ETHW DAG, the missing part makes some of its hashes wrong: below this rate the chip keeps mining ETHW; from it, the chip joins the group whose pool address contains &ldquo;etc&rdquo; (the ETC DAG fits), for this startup only. Without such a pool, the chip is set aside. 0&nbsp;moves a chip as soon as its DAG does not fit. Default: 70&nbsp;%.</span>
+											</div>
+											<label class="col-sm-2 control-label">Cache Server</label>
+
+											<div class="col-sm-9">
+												<input type="text" class="form-control" id="cache_server" maxlength="128" placeholder="http://192.168.1.10:8090/ethw">
+												<span class="help-block m-b">Optional: an ethash cache server on your network. At every startup and epoch change, the miner downloads the cache from it in a few seconds instead of computing it for about 150&nbsp;s; a cache that fails its checks is never used. Empty: the miner computes it.</span>
+											</div>
+											<label class="col-sm-2 control-label">Timezone</label>
+
+											<div class="col-sm-9">
+												<select class="form-control m-b" id="timezone">
+													<option value="default">Image default</option>
+													<option value="HST10">(UTC-10:00) Honolulu</option>
+													<option value="AKST9AKDT,M3.2.0,M11.1.0">(UTC-09:00) Anchorage</option>
+													<option value="PST8PDT,M3.2.0,M11.1.0">(UTC-08:00) Los Angeles, Vancouver</option>
+													<option value="MST7">(UTC-07:00) Phoenix</option>
+													<option value="MST7MDT,M3.2.0,M11.1.0">(UTC-07:00) Denver</option>
+													<option value="CST6CDT,M3.2.0,M11.1.0">(UTC-06:00) Chicago</option>
+													<option value="EST5EDT,M3.2.0,M11.1.0">(UTC-05:00) New York, Toronto</option>
+													<option value="BRT3">(UTC-03:00) S&atilde;o Paulo, Buenos Aires</option>
+													<option value="UTC0">(UTC) Coordinated Universal Time</option>
+													<option value="GMT0BST,M3.5.0/1,M10.5.0">(UTC+00:00) London, Dublin, Lisbon</option>
+													<option value="CET-1CEST,M3.5.0,M10.5.0/3">(UTC+01:00) Paris, Berlin, Madrid, Rome</option>
+													<option value="EET-2EEST,M3.5.0/3,M10.5.0/4">(UTC+02:00) Athens, Helsinki, Kyiv</option>
+													<option value="MSK-3">(UTC+03:00) Moscow, Istanbul</option>
+													<option value="GST-4">(UTC+04:00) Dubai</option>
+													<option value="PKT-5">(UTC+05:00) Karachi</option>
+													<option value="IST-5:30">(UTC+05:30) India</option>
+													<option value="ICT-7">(UTC+07:00) Bangkok, Jakarta</option>
+													<option value="CST-8">(UTC+08:00) Beijing, Hong Kong, Singapore</option>
+													<option value="JST-9">(UTC+09:00) Tokyo, Seoul</option>
+													<option value="AEST-10AEDT,M10.1.0,M4.1.0/3">(UTC+10:00) Sydney, Melbourne</option>
+													<option value="NZST-12NZDT,M9.5.0,M4.1.0/3">(UTC+12:00) Auckland</option>
+												</select>
+												<span class="help-block m-b-none">Time of the machine and of its logs.</span>
+											</div>
+										</div>
+										<div class="hr-line-dashed"></div>
+										<div class="form-group">
+											<div class="col-sm-4 col-sm-offset-2">
+												<a href="javascript:;" class="btn btn-primary " onclick="f_submit_pools()"> Submit</a>
+												<button class="btn btn-white" type="submit">Cancel</button>
+											</div>
+										</div>
+									</form>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="footer">
+			</div>
+
+		</div>
+	</div>
+
+
+
+
+	<!-- Mainly scripts -->
+	<script src="assets/js/jquery-2.1.1.min.js"></script>
+	<script src="assets/js/bootstrap.min.js?v=3.4.0"></script>
+	<script src="assets/js/plugins/metisMenu/jquery.metisMenu.js"></script>
+	<script src="assets/js/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+
+	<!-- Custom and plugin javascript -->
+	<script src="assets/js/hplus.js?v=2.2.0"></script>
+	<script src="assets/js/plugins/pace/pace.min.js"></script>
+
+	<!-- Flot -->
+	<script src="assets/js/plugins/flot/jquery.flot.js"></script>
+	<script src="assets/js/plugins/flot/jquery.flot.tooltip.min.js"></script>
+	<script src="assets/js/plugins/flot/jquery.flot.resize.js"></script>
+	<script src="assets/js/plugins/flot/jquery.flot.pie.js"></script>
+
+	<!-- ChartJS-->
+	<script src="assets/js/plugins/chartJs/Chart.min.js"></script>
+
+	<!-- EayPIE -->
+	<script src="assets/js/plugins/easypiechart/jquery.easypiechart.js"></script>
+
+	<!-- Peity -->
+	<script src="assets/js/plugins/peity/jquery.peity.min.js"></script>
+
+	<!-- layer javascript -->
+	<script src="assets/js/plugins/layer/layer.min.js"></script>
+	<!-- Toastr script -->
+	<script src="assets/js/plugins/toastr/toastr.min.js"></script>
+
+	<script>
+		// Give the pool descriptions the height of the tallest one (the Backup
+		// text): no more, no less, and readjusted on resize.
+		function equalizePoolDesc() {
+			var $d = $('.pool-desc');
+			$d.css('min-height', '');
+			if (window.innerWidth < 992) return;   // stacked columns: not needed
+			var max = 0;
+			$d.each(function () { var h = $(this).outerHeight(); if (h > max) max = h; });
+			if (max > 0) $d.css('min-height', max + 'px');
+		}
+
+		$(document).ready(function() {
+			/* wlan_menu_(); wifi removed */
+			$('[data-toggle="tooltip"]').tooltip();
+			f_get_pools();
+			equalizePoolDesc();
+		});
+		$(window).on('load resize', equalizePoolDesc);
+		toastr.options = {
+			"closeButton": false,
+			"debug": false,
+			"progressBar": false,
+			"positionClass": "toast-top-center",
+			"onclick": null,
+			"showDuration": "200",
+			"hideDuration": "1000",
+			"timeOut": "2000",
+			"extendedTimeOut": "500",
+			"showEasing": "swing",
+			"hideEasing": "linear",
+			"showMethod": "fadeIn",
+			"hideMethod": "fadeOut"
+		}
+		// WORK MODE PRESETS: the clock (MHz) and core voltage (mV) given to every
+		// chip. The mode also names the firmware's repair directory
+		// (/media/configs/<mode>).
+		var presets = {
+			"1": { freq: 500, volt: 800 },
+			"2": { freq: 510, volt: 860 },
+			"3": { freq: 520, volt: 880 },
+			"4": { freq: 540, volt: 900 }
+		};
+		var filling = false;   // the page itself is filling the table
+
+		function fill_preset(mode) {
+			filling = true;
+			for (var a = 0; a < 3; a++) {
+				$("#asic" + a + "_freq").val(presets[mode].freq);
+				$("#asic" + a + "_rail0").val(presets[mode].volt);
+			}
+			filling = false;
+		}
+
+		// The mode shown: the saved one when every enabled chip has its values,
+		// Custom otherwise.
+		function shown_mode(mode) {
+			if (!presets[mode]) {
+				return "custom";
+			}
+			for (var a = 0; a < 3; a++) {
+				if (!$("#asic" + a + "_enabled").is(":checked")) {
+					continue;
+				}
+				if (parseInt($("#asic" + a + "_freq").val(), 10) !== presets[mode].freq ||
+				    parseInt($("#asic" + a + "_rail0").val(), 10) !== presets[mode].volt) {
+					return "custom";
+				}
+			}
+			return mode;
+		}
+
+		// The mode saved: the one chosen; for Custom, the mode whose clock every
+		// enabled chip has, Balance otherwise.
+		function saved_mode() {
+			var mode = $("#work_pattern").val();
+			if (mode !== "custom") {
+				return mode;
+			}
+			var freq = null;
+			for (var a = 0; a < 3; a++) {
+				if (!$("#asic" + a + "_enabled").is(":checked")) {
+					continue;
+				}
+				var f = parseInt($("#asic" + a + "_freq").val(), 10);
+				if (freq === null) {
+					freq = f;
+				} else if (freq !== f) {
+					return "2";
+				}
+			}
+			for (var m in presets) {
+				if (presets[m].freq === freq) {
+					return m;
+				}
+			}
+			return "2";
+		}
+
+		function enabled_mask() {
+			var mask = 0;
+			for (var a = 0; a < 3; a++) {
+				if ($("#asic" + a + "_enabled").is(":checked")) {
+					mask |= 1 << a;
+				}
+			}
+			return mask;
+		}
+
+		// The saved values; a chip without its own falls back on the global
+		// ones, then on those of the saved mode, as the firmware does (a file
+		// written by the original firmware has only the mode).
+		function load_tuning(data) {
+			var mask = parseInt(data.asic_enabled_mask, 10);
+			var mode = presets[String(data.work_pattern)] ? String(data.work_pattern) : "2";
+			filling = true;
+			for (var a = 0; a < 3; a++) {
+				$("#asic" + a + "_enabled").prop("checked", isNaN(mask) || (mask >> a & 1) === 1);
+				$("#asic" + a + "_freq").val(data["asic" + a + "_freq"] || data.freq || presets[mode].freq);
+				$("#asic" + a + "_rail0").val(data["asic" + a + "_rail0"] || data.asic_rail0 || presets[mode].volt);
+			}
+			filling = false;
+			$("#work_pattern").val(shown_mode(mode));
+		}
+
+		// A timezone saved by hand and absent from the list stays selectable.
+		function load_timezone(tz) {
+			if (!tz) {
+				tz = "default";
+			}
+			if ($("#timezone option").filter(function () { return this.value === tz; }).length === 0) {
+				$("#timezone").append($("<option>").val(tz).text(tz));
+			}
+			$("#timezone").val(tz);
+		}
+
+		$(document).on("change", "#work_pattern", function () {
+			if ($(this).val() !== "custom") {
+				fill_preset($(this).val());
+			}
+		});
+
+		$(document).on("input change", "#asic_tuning input[type=number]", function () {
+			if (!filling) {
+				$("#work_pattern").val("custom");
+			}
+		});
+
+		function f_get_pools() {
+			$.ajax({
+				url: '/cgi-bin/get_pools.cgi',
+				type: 'GET',
+				dataType: 'json',
+				timeout: 30000,
+				cache: false,
+				success: function (data) {
+					try {
+						// Group 1 = array "pools", group 2 = array "pools2".
+						// In each group: rank 0 main, rank 1 backup.
+						function remplirGroupe(tableau, base) {
+							if (!tableau) return;
+							for (var i = 0; i < tableau.length && i < 2; i++) {
+								var n = base + i;
+								$("#inputURL" + n).val(tableau[i].url || "");
+								$("#inputWorker" + n).val(tableau[i].user || "");
+								$("#inputPassword" + n).val(tableau[i].pass || "");
+							}
+						}
+						// THE CONFIGURATION IS THE ONLY SOURCE: the form shows
+						// the file, not the live state, otherwise it would show
+						// sometimes what is set and sometimes what runs.
+						remplirGroupe(data.pools, 1);
+						remplirGroupe(data.pools2, 3);
+
+						var aff = String(data.asic_pool_group || "0,0,0").split(",");
+						for (var a = 0; a < 3; a++) {
+							$("#asic" + a + "_group").val((aff[a] || "0").trim() === "1" ? "1" : "0");
+						}
+						// Absent from configurations saved before the setting existed: 70 %.
+						var seuil = data.etc_switch_threshold;
+						$("#etc_switch_threshold").val(seuil === undefined || seuil === null || seuil === "" ? "70" : String(seuil));
+						$("#memory_bank_accept").val(data.memory_bank_accept === "original" ? "original" : "tolerant");
+						$("#cache_server").val(data.cache_server || "");
+						load_tuning(data);
+						load_timezone(data.timezone);
+					} catch (err) {
+						toastr.warning('Invalid Miner configuration file. Edit manually or reset to default.');
+					}
+				},
+				error: function () {
+					toastr.error('Ajax Error', 'The server returned an error!');
+				}
+			});
+		}
+
+		function f_submit_pools() {
+			pool1url = $("#inputURL1").val();
+			if (pool1url.substr(pool1url.length - 1, 1) == ' ') {
+				alert("End with a space!");
+			};
+			pool1user = $("#inputWorker1").val();
+			pool1pw = $("#inputPassword1").val();
+
+			pool2url = $("#inputURL2").val();
+			if (pool2url.substr(pool2url.length - 1, 1) == ' ') {
+				alert("End with a space!");
+			};
+			pool2user = $("#inputWorker2").val();
+			pool2pw = $("#inputPassword2").val();
+
+			pool3url = $("#inputURL3").val();
+			if (pool3url.substr(pool3url.length - 1, 1) == ' ') {
+				alert("End with a space!");
+			}
+			pool4url = $("#inputURL4").val();
+			if (pool4url.substr(pool4url.length - 1, 1) == ' ') {
+				alert("End with a space!");
+			};
+			pool3user = $("#inputWorker3").val();
+			pool3pw = $("#inputPassword3").val();
+			if (enabled_mask() === 0) {
+				toastr.warning('At least one ASIC must stay enabled.');
+				return;
+			}
+			layer.load('Loading...', 2);
+			// setTimeout( function(){ window.location.reload(); }, 2000);
+			$.ajax({
+				url: '/cgi-bin/set_pools.cgi',
+				type: 'POST',
+				dataType: 'json',
+				timeout: 30000,
+				cache: false,
+				data: {
+					pool1url: pool1url,
+					pool1user: pool1user,
+					pool1pw: pool1pw,
+					pool2url: pool2url,
+					pool2user: pool2user,
+					pool2pw: pool2pw,
+					pool3url: pool3url,
+					pool3user: pool3user,
+					pool3pw: pool3pw,
+					pool4url: pool4url,
+					pool4user: $("#inputWorker4").val(),
+					pool4pw: $("#inputPassword4").val(),
+					asic_pool_group: [$("#asic0_group").val(),
+					                  $("#asic1_group").val(),
+					                  $("#asic2_group").val()].join(","),
+					timezone: $("#timezone").val(),
+					etc_switch_threshold: $.trim($("#etc_switch_threshold").val()),
+					memory_bank_accept: $("#memory_bank_accept").val(),
+					cache_server: $.trim($("#cache_server").val()),
+					work_pattern: saved_mode(),
+					asic_enabled_mask: enabled_mask(),
+					asic0_freq: $.trim($("#asic0_freq").val()),
+					asic1_freq: $.trim($("#asic1_freq").val()),
+					asic2_freq: $.trim($("#asic2_freq").val()),
+					asic0_rail0: $.trim($("#asic0_rail0").val()),
+					asic1_rail0: $.trim($("#asic1_rail0").val()),
+					asic2_rail0: $.trim($("#asic2_rail0").val())
+				},
+				success: function (data) {
+					toastr.success('Successfully modified!');
+				},
+				error: function () {
+					// window.location.reload();
+					toastr.error('Fail to edit!');
+				}
+			});
+		}
+
+		function wlan_menu_() {
+				$.ajax({
+					url: '/cgi-bin/get_miner_type.cgi',
+					type: 'GET',
+					dataType: 'json',
+					timeout: 30000,
+					cache: false,
+					success: function (data) {
+						try {
+							miner_type_v = data.minertype.split(' ').slice(-1)[0];
+							if (miner_type_v == "X16-P") {
+								$("#wlan_menu").hide();
+							} else {
+								$("#wlan_menu").show();
+							}
+						} catch (err) {
+						}
+					},
+					error: function () {
+					}
+				});
+			}
+		
+	</script>
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

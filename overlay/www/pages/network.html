@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="renderer" content="webkit">
+
+		<title>JasMiner</title>
+
+		<link rel="shortcut icon" href="assets/img/favicon.ico">
+		<link href="assets/css/bootstrap.min.css?v=3.4.0" rel="stylesheet">
+		<link href="assets/font-awesome/css/font-awesome.css" rel="stylesheet">
+		<link href="assets/css/animate.css" rel="stylesheet">
+		<link href="assets/css/style.css?v=2.2.0" rel="stylesheet">
+		<link href="assets/css/plugins/iCheck/custom.css" rel="stylesheet">
+		
+		<link href="assets/js/plugins/layer/skin/layer.css" rel="stylesheet">
+
+		<link href="assets/css/plugins/chosen/chosen.css" rel="stylesheet">
+
+		<link href="assets/css/plugins/switchery/switchery.css" rel="stylesheet">
+
+		<link href="assets/css/plugins/jasny/jasny-bootstrap.min.css" rel="stylesheet">
+
+		<link href="assets/css/plugins/nouslider/jquery.nouislider.css" rel="stylesheet">
+
+		<link href="assets/css/plugins/datapicker/datepicker3.css" rel="stylesheet">
+
+		<link href="assets/css/plugins/ionRangeSlider/ion.rangeSlider.css" rel="stylesheet">
+		<link href="assets/css/plugins/ionRangeSlider/ion.rangeSlider.skinFlat.css" rel="stylesheet">
+		<link href="assets/css/plugins/toastr/toastr.min.css" rel="stylesheet">
+		<link href="assets/css/plugins/colorpicker/css/bootstrap-colorpicker.min.css" rel="stylesheet">
+
+	</head>
+
+	<body class="top-navigation">
+
+		<div id="wrapper">
+			<div id="page-wrapper" class="gray-bg">
+				<div class="row border-bottom white-bg">
+					<nav class="navbar navbar-static-top" role="navigation">
+						<div class="navbar-header">
+							<button aria-controls="navbar" aria-expanded="false" data-target="#navbar"
+								data-toggle="collapse" class="navbar-toggle collapsed" type="button">
+								<i class="fa fa-reorder"></i>
+							</button>
+							<a href="index.html#" class=""><img src="assets/img/JasMiner_logo.png" style="width: auto; height: 40px; margin: 5px; padding-left: 10px;"></a>
+						</div>
+						<div class="navbar-collapse collapse" id="navbar">
+							<ul class="nav navbar-nav">
+								<li class="active">
+									<a aria-expanded="false" role="button" href="index.html"> Dashboard</a>
+								</li>
+								<li class="dropdown">
+									<a aria-expanded="false" role="button" href="index.html#" class="dropdown-toggle"
+										data-toggle="dropdown"> Settings <span class="caret"></span></a>
+									<ul role="menu" class="dropdown-menu">
+										<li><a href="pools.html">Miner</a>
+										</li>
+										<li><a href="network.html">Ethernet</a>
+										</li>
+										<li><a href="administor.html">Admin</a>
+									</ul>
+								</li>
+								<li class="dropdown">
+									<a aria-expanded="false" role="button" href="index.html#" class="dropdown-toggle"
+										data-toggle="dropdown"> System <span class="caret"></span></a>
+									<ul role="menu" class="dropdown-menu">
+										<li><a href="log.html">Log</a>
+										</li>
+										<li><a href="upgrade.html">Upgrade</a>
+										</li>
+										<li><a href="self_check.html">Self-check</a>
+										</li>
+										<li><a href="reboot.html">Reboot</a>
+										</li>
+										<li><a href="reset.html">Reset</a>
+										</li>
+									</ul>
+								</li>
+							</ul>
+						</div>
+					</nav>
+				</div>
+				<div class="wrapper wrapper-content">
+					<div class="container" style="width: 100%;">
+						<div class="row">
+						            <div class="ibox float-e-margins">
+						                <div class="ibox-title">
+						                    <h5>Ethernet Settings</h5>
+						                </div>
+						                <div class="ibox-content">
+						                    <form method="get" class="form-horizontal m-t">
+												<div class="form-group">
+													<div class="radio i-checks col-sm-3 control-label">
+													    <label for="networkRadio1">
+													        <input type="radio" checked="" value="DHCP" name="networkOptions" id="networkRadio1" onclick="changeNetworkOption()"> <i></i>DHCP</label>
+													</div>
+													<div class="radio i-checks col-sm-8">
+													    <label for="networkRadio2">
+													        <input type="radio" value="Static" name="networkOptions" id="networkRadio2" onclick="changeNetworkOption()"> <i></i> Static (If you want to change the following parameters, select this.)</label>
+													</div>
+												</div>
+						                        <div class="form-group" id="networkSettingInputs">
+						                            <label for="inputIP" class="col-sm-2 control-label" for="inputIP">IP</label>
+						                            <div class="col-sm-9 m-b">
+						                                    <input type="text" class="form-control" placeholder="" id="inputIP" disabled>
+						                            </div>
+													<label for="inputNetmask" class="col-sm-2 control-label">Netmask</label>
+													<div class="col-sm-9 m-b">
+													        <input type="text" class="form-control" placeholder="" id="inputNetmask" disabled>
+													</div>
+													<label for="inputGateway" class="col-sm-2 control-label">Gateway</label>
+													<div class="col-sm-9 m-b">
+													        <input type="text" class="form-control" placeholder="" id="inputGateway" disabled>
+													</div>
+													<label for="inputDNS1" class="col-sm-2 control-label">DNS1</label>
+													<div class="col-sm-9 m-b">
+													        <input type="text" class="form-control" placeholder="" id="inputDNS1" disabled>
+													</div>
+													<label for="inputDNS2" class="col-sm-2 control-label">DNS2</label>
+													<div class="col-sm-9 m-b">
+													        <input type="text" class="form-control" placeholder="" id="inputDNS2" disabled>
+													</div>
+						                        </div>
+												<div class="col-sm-9 " style="display:none;">
+												   <input type="text" class="form-control" id="inputNetType" placeholder="backup" value="DHCP" disabled>
+												</div>
+						                        <div class="hr-line-dashed"></div>
+						                        <div class="form-group">
+						                            <div class="col-sm-4 col-sm-offset-2">
+														<a href="javascript:;" class="btn btn-primary" onclick="f_submit_network()"> Submit</a>
+						                                <button class="btn btn-white" type="submit">Cancel</button>
+						                            </div>
+						                        </div>
+						                    </form>
+						                </div>
+						            </div>
+						    </div>
+							<div class="footer">
+			</div>
+						</div>
+					</div>
+
+			</div>
+		</div>
+
+
+
+
+		<!-- Mainly scripts -->
+		<script src="assets/js/jquery-2.1.1.min.js"></script>
+		<script src="assets/js/bootstrap.min.js?v=3.4.0"></script>
+		<script src="assets/js/plugins/metisMenu/jquery.metisMenu.js"></script>
+		<script src="assets/js/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+
+		<!-- Custom and plugin javascript -->
+		<script src="assets/js/hplus.js?v=2.2.0"></script>
+		<script src="assets/js/plugins/pace/pace.min.js"></script>
+
+		<!-- Flot -->
+		<script src="assets/js/plugins/flot/jquery.flot.js"></script>
+		<script src="assets/js/plugins/flot/jquery.flot.tooltip.min.js"></script>
+		<script src="assets/js/plugins/flot/jquery.flot.resize.js"></script>
+		<script src="assets/js/plugins/flot/jquery.flot.pie.js"></script>
+
+		<!-- ChartJS-->
+		<script src="assets/js/plugins/chartJs/Chart.min.js"></script>
+		
+		<!-- EayPIE -->
+		<script src="assets/js/plugins/easypiechart/jquery.easypiechart.js"></script>
+		
+		<!-- Peity -->
+		<script src="assets/js/plugins/peity/jquery.peity.min.js"></script>
+		
+		<!-- Input Mask-->
+		<script src="assets/js/plugins/jasny/jasny-bootstrap.min.js"></script>
+		
+		<!-- Switchery -->
+		<script src="assets/js/plugins/switchery/switchery.js"></script>
+
+		<!-- Custom JS -->
+		<script src="assets/js/main.js"></script>
+		
+		<!-- layer javascript -->
+		<script src="assets/js/plugins/layer/layer.min.js"></script>
+		<!-- Toastr script -->
+		<script src="assets/js/plugins/toastr/toastr.min.js"></script>
+		<script>
+			toastr.options = {
+				"closeButton": false,
+				"debug": false,
+				"progressBar": false,
+				"positionClass": "toast-top-center",
+				"onclick": null,
+				"showDuration": "200",
+				"hideDuration": "1000",
+				"timeOut": "2000",
+				"extendedTimeOut": "500",
+				"showEasing": "swing",
+				"hideEasing": "linear",
+				"showMethod": "fadeIn",
+				"hideMethod": "fadeOut"
+			}
+			layer.use('extend/layer.ext.js'); //载入layer拓展模块
+			function f_get_network() {
+				$.ajax({
+					url: '/cgi-bin/get_network.cgi',
+					type: 'GET',
+					dataType: 'json',
+					timeout: 30000,
+					cache: false,
+					success: function(data) {
+						try
+						{
+							var pre_net_type=document.getElementById("inputNetType").value
+							$("#inputNetType").val(data.nettype);
+							if (data.nettype == "DHCP") {
+								$("#inputIP").val(data.ipaddress);
+								$("#inputNetmask").val(data.netmask);
+								$("#inputGateway").val(data.gateway);
+								$("#inputDNS1").val(data.dns1);
+								$("#inputDNS2").val(data.dns2);
+							} else if (data.nettype == "Static") {
+								$("#inputIP").val(data.ipaddress);
+								$("#inputNetmask").val(data.netmask);
+								$("#inputGateway").val(data.gateway);
+								$("#inputDNS1").val(data.dns1);
+								$("#inputDNS2").val(data.dns2);
+			            }
+							network_settings_display(pre_net_type);
+						}
+						catch(err)
+						{
+							toastr.warning('Invalid Network configuration file. Reset the miner.')
+						}
+					},
+					error: function() {
+						toastr.error('Ajax Error', 'The server returned an error!')
+					}
+				});
+			}
+			
+			function network_settings_display(pre_net_type)
+			{
+				if(document.getElementById("inputNetType").value == "DHCP")
+				{
+					$("#networkRadio2").removeAttr("checked");
+					$("#networkRadio1").attr("checked","checked");
+				}
+				else if(document.getElementById("inputNetType").value == "Static")
+				{
+					$("#networkRadio1").removeAttr("checked");
+					$("#networkRadio2").attr("checked","checked");
+				}
+				if (pre_net_type != document.getElementById("inputNetType").value)
+				{
+					changeNetworkOption();
+				}
+			}
+			
+			function isIpValid(ip)
+			{
+				var reg =  /^(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])$/     
+			    return reg.test(ip);
+			}
+			
+			function f_submit_network() {
+				if ($("#networkRadio2:checked").length) {
+					nettype = "Static"
+				} else {
+					nettype = "DHCP"
+				}
+				ipaddress = $("#inputIP").val();
+				netmask = $("#inputNetmask").val();
+				gateway = $("#inputGateway").val();
+				dns1 = $("#inputDNS1").val();
+				dns2 = $("#inputDNS2").val();
+			
+				if (!isIpValid(ipaddress)) {
+					toastr.warning("IP error, Please Check it!")
+					return
+				}
+			
+				if (!isIpValid(netmask)) {
+					toastr.warning("Netmask error, Please Check it!")
+					return
+				}
+			
+				if (!isIpValid(gateway)) {
+					toastr.warning("Gatway error, Please Check it!")
+					return
+				}
+			
+				if (!isIpValid(dns1)) {
+					toastr.warning("DNS1 error, Please Check it!")
+					return
+				}
+			
+				if (!isIpValid(dns2)) {
+					toastr.warning("DNS2 error, Please Check it!")
+					return
+				}
+				layer.load('Loading...',35);
+				setTimeout(function(){
+					if(nettype == "Static") {
+						window.location.href = "http://"+ipaddress+"/network.html";
+					} else {
+						window.location.reload();
+					}
+				}, 35000);
+				
+				$.ajax({
+					url: '/cgi-bin/set_network.cgi',
+					type: 'POST',
+					dataType: 'json',
+					timeout: 30000,
+					cache: false,
+					data: {nettype:nettype, ipaddress:ipaddress, netmask:netmask,gateway:gateway, dns1:dns1, dns2:dns2},
+					success: function(data) {
+					},
+					error: function() {
+						toastr.error('Ajax Error', 'The server returned an error!')
+					}
+				});
+			}
+			$(document).ready(function() {
+				f_get_network();
+				/* wlan_menu_(); wifi removed */
+			});
+
+			function wlan_menu_() {
+					$.ajax({
+						url: '/cgi-bin/get_miner_type.cgi',
+						type: 'GET',
+						dataType: 'json',
+						timeout: 30000,
+						cache: false,
+						success: function (data) {
+							try {
+								miner_type_v = data.minertype.split(' ').slice(-1)[0];
+								if (miner_type_v == "X16-P") {
+									$("#wlan_menu").hide();
+								} else {
+									$("#wlan_menu").show();
+								}
+							} catch (err) {
+							}
+						},
+						error: function () {
+						}
+					});
+				}
+		</script>
+
+
+	</body>
+
+</html>

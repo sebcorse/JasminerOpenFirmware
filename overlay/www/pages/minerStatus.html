@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="JasMiner">
+      <meta name="author" content="JasMiner">
+      <title>JasMiner</title>
+      <!-- Bootstrap core CSS -->
+      <link href="assets/plugins/bootstrap@5.0.0-beta2/bootstrap.min.css" rel="stylesheet">
+      <link rel="shortcut icon" href="assets/img/favicon.png">
+      <!-- Custom styles -->
+      <link href="assets/css/styles.css" rel="stylesheet">
+      <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+<script type="text/javascript" src="/js/xhr.js"></script>
+<script type="text/javascript" src="/js/jquery-1.10.2.js"></script>
+<script type="text/javascript" src="/js/json2.min.js"></script>
+<script>
+function f_get_miner_status() {
+	$.ajax({
+		url: '/cgi-bin/minerStatus.cgi',
+		type: 'GET',
+		dataType: 'json',
+		timeout: 30000,
+		cache: false,
+		success: function(data) {
+			try
+			{
+				var datediff = data.summary.uptime;
+				if(datediff != "") {
+					var days = Math.floor(datediff/(24*3600));
+					var leave = datediff%(24*3600);
+					var hours = Math.floor(leave/(3600));
+					leave = leave%3600;
+					var minutes = Math.floor(leave/60);
+					var seconds = leave%60;
+					var tmp = "";
+					if(days > 0) {
+						tmp += days + "d";
+					}
+					if(hours > 0) {
+						tmp += hours + "h";
+					}
+					if(minutes > 0) {
+						tmp += minutes + "m";
+					}
+					if(seconds > 0) {
+						tmp += seconds + "s";
+					}
+					$("#elapsed").html(tmp);
+				} else {
+					$("#elapsed").html("0");
+				}
+
+				$("#rt").html(data.summary.rt);
+				$("#avg").html(data.summary.avg);
+                $("#rejectRate").html(data.summary.rejectRate + "%")
+				$("#network").html(data.summary.network)
+				
+				if (!data.boards.fan_num) {
+					var fan_module=document.getElementById("fan_module")
+					fan_module.display="none"
+				} else {
+					$("#fan1").html(data.boards.fan1)
+					$("#fan2").html(data.boards.fan2)
+				}
+				for(var i = 0; i < data.pools.pool.length; i++) {
+	
+					$("#pool_id"+i).html(data.pools.pool[i].pool)
+					$("#status"+i).html(data.pools.pool[i].status)
+					$("#user"+i).html(data.pools.pool[i].user)
+					$("#url"+i).html(data.pools.pool[i].url)
+					$("#works"+i).html(data.pools.pool[i].works)
+					$("#reject"+i).html(data.pools.pool[i].reject)
+					$("#accept"+i).html(data.pools.pool[i].accept)
+				}
+
+				for(var i = 0; i < 6; i++) {
+					var find = 0;
+					for (var j = 0; j < data.boards.board.length; j++) {
+						if (i == data.boards.board[j].plug) {
+							$("#asics"+i).html(data.boards.board[j].asics)
+							$("#freq"+i).html(data.boards.board[j].freq)
+							//$("#temp"+i).html(data.boards.board[j].temp_min + "-" + data.boards.board[j].temp)
+                     $("#temp"+i).html(data.boards.board[j].temp_min)
+							$("#rate"+i).html(data.boards.board[j].rate)
+							$("#hw"+i).html(data.boards.board[j].hw)
+						   //	$("#asic_stat"+i).html(data.boards.board[j].asic_stat)
+							for (var k=0;k<8;k++) {
+								var asic = document.getElementById("b" + i + "a" + k)
+								if (data.boards.board[j].asic_stat[k] == 'O') {
+									asic.style.backgroundColor = "#bfa548"
+							//		asic.style.border="1px solid #ddd"
+								} else {
+									asic.style.backgroundColor = "#fff"
+							//		asic.style.border="1px solid #ddd"
+								}
+							}
+							
+							find = 1
+							break
+						}
+					}
+					if (find == 0) {
+						var board =document.getElementById("board"+i);
+						board.style.display="none";
+					}
+				}
+			}
+			catch(err)
+			{
+				alert('Data not ready, Wait for seconds');
+			}
+		},
+		error: function() {
+		//	alert('Ajax Error');
+		}
+	});
+}
+
+$(document).ready(function() {
+	f_get_miner_status();
+   /* wlan_menu_(); wifi removed */
+});
+
+   function wlan_menu_() {
+      $.ajax({
+         url: '/cgi-bin/get_miner_type.cgi',
+         type: 'GET',
+         dataType: 'json',
+         timeout: 30000,
+         cache: false,
+         success: function (data) {
+            try {
+               miner_type_v = data.minertype.split(' ').slice(-1)[0];
+               if (miner_type_v == "X16-P") {
+                  $("#wlan_menu").hide();
+               } else {
+                  $("#wlan_menu").show();
+               }
+            } catch (err) {
+            }
+         },
+         error: function () {
+         }
+      });
+   }
+
+</script>
+   </head>
+   <body>
+      <!-- mobile header -->
+      <header class="navbar navbar-dark sticky-top navbar-dark flex-md-nowrap p-0 shadow">
+         
+         <a class="navbar-logo-mobile" href="#">
+            <img src="assets/img/JasMiner_logo.png" alt="JasMiner Logo" />   
+         </a> 
+          
+         <button class="navbar-toggler position-absolute d-md-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+         </button>
+      </header>
+      <!-- mobile header end -->
+      <div class="container-fluid">
+         <div class="row" id="content">
+            <!-- Sidebar Nav start -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block navbar-dark sidebar collapse row-no-space"
+               style="padding: 0%;">
+               <div class="position-sticky height-100">
+                  <div class="sidebar-content-wrapper">
+                     
+                     <a class="navbar-logo" href="#">
+                        <img src="assets/img/JasMiner_logo.png" alt="JasMiner Logo" />   
+                     </a>   
+                        
+                     <ul class="nav flex-column mt-4">
+                        <li class="nav-item">
+                           <a class="nav-link" aria-current="page" href="index.html">
+                              <span data-feather="file-text"></span>
+                              Overview
+                           </a>
+                        </li>
+                        <li class="nav-item">
+                           <a class="nav-link active" href="minerStatus.html">
+                              <span data-feather="layers"></span>
+                              Status
+                           </a>
+                        </li>
+                     </ul>
+                     <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                        <span>Settings</span>
+                     </h6>
+                     <ul class="nav flex-column mb-2">
+                        <li class="nav-item">
+                           <a class="nav-link" href="pools.html">
+                           <span data-feather="sliders"></span>
+                              Miner
+                              </a>
+                        </li>
+                        <li class="nav-item">
+                           <a class="nav-link" href="network.html">
+                              <span data-feather="rss"></span>
+                              Network
+                           </a>
+                        </li>
+                        <li class="nav-item">
+                           <a class="nav-link" href="administor.html">
+                              <span data-feather="users"></span>
+                              Admin
+                           </a>
+                        </li>
+                        <li class="nav-item" style="display:none">
+                           <a class="nav-link" href="advanced.html">
+                              <span data-feather="settings"></span>
+                              Advanced
+                           </a>
+                        </li>
+                     </ul>
+                     <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                        <span>System</span>
+                     </h6>
+                     <ul class="nav flex-column mb-2">
+                        <li class="nav-item">
+                           <a class="nav-link" href="log.html">
+                              <span data-feather="align-left"></span>
+                              Log
+                           </a>
+                        </li>
+                        <li class="nav-item">
+                           <a class="nav-link" href="upgrade.html">
+                              <span data-feather="refresh-ccw"></span>
+                              Upgrade
+                           </a>
+                        </li>
+                        <li class="nav-item">
+                           <a class="nav-link" href="reboot.html">
+                              <span data-feather="radio"></span>
+                              Reboot
+                           </a>
+                        </li>
+                        <li class="nav-item">
+                           <a class="nav-link" href="reset.html">
+                              <span data-feather="rotate-cw"></span>
+                              Reset
+                           </a>
+                        </li>
+                        <li class="nav-item" style="display:none">
+                           <a class="nav-link" href="findMiner.html">
+                              <span data-feather="search"></span>
+                              Find Miner
+                           </a>
+                        </li>
+                     </ul>
+                  </div>
+               </div>
+            </nav>
+            <!-- Sidebar Nav end -->
+            <!-- Main content start -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+               <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-2 pb-2 mb-3">
+                  <div class="main-h1">Miner Status</div>
+                  <div class="btn-toolbar mb-2 mb-md-0">
+                     <div class="dropdown" style="display:none">
+                        <button class="btn btn-sm dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                           <span data-feather="user"></span>
+                           Admin
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                           <li><a class="dropdown-item" href="#">Account details</a></li>
+                           <li><a class="dropdown-item" href="#">Sign out</a></li>
+                        </ul>
+                     </div>
+                  </div>
+               </div>
+               <div class="miner-status">
+                  <!--row 1 start -->
+                  <div class="row mt-4">
+                     <div class="col-12">
+                        <div class="card">
+                           <div class="card-top">
+                              <div class="card-header-title">Summary</div>
+                           </div>
+                           <div class="card-body">
+                              <table class="table mt-3 table-min-width">
+                                  <thead>
+                                  <tr>
+                                    <th scope="col">Uptime</th>
+                                    <th scope="col">Network</th>
+                                    <th scope="col">Hashrate(RT)</th>
+                                    <th scope="col">Hashrate(AVG)</th>
+                                    <th scope="col">Reject Rate</th>
+                                  </tr>
+                                </thead>
+                                   <tbody>
+                                     <tr>
+                                       <td id="elapsed"></td>
+                                       <td id="network"></td>
+                                       <td id="rt"></td>
+                                       <td id="avg"></td>
+                                       <td id="rejectRate"></td>
+                                     </tr>
+                                   </tbody>
+                              </table>       
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <!--row 1 end -->
+                  <!--row 2 start -->
+                  <div class="row mt-4">
+                     <div class="col-12">
+                        <div class="card">
+                           <div class="card-top">
+                              <div class="card-header-title">Pools</div>
+                           </div>
+                           <div class="card-body">
+                              <table class="table mt-3 table-min-width">
+                                <thead>
+                                  <tr>
+                                    <th scope="col">Pool #</th>
+                                    <th scope="col">URL</th>
+                                    <th scope="col">User</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Works</th>
+                                    <th scope="col">Accepted</th>
+                                    <th scope="col">Rejected</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr>
+                                    <th scope="row">1</th>
+                                    <td id="url0"></td>
+                                    <td id="user0"></td>
+                                    <td id="status0"></td>
+                                    <td id="works0"></td>
+                                    <td id="accept0"></td>
+                                    <td id="reject0"></td>
+                                  </tr>
+                                  <tr>
+                                    <th scope="row">2</th>
+                                    <td id="url1"></td>
+                                    <td id="user1"></td>
+                                    <td id="status1"></td>
+                                    <td id="works1"></td>
+                                    <td id="accept1"></td>
+                                    <td id="reject1"></td>
+                                  </tr>
+                                  <tr>
+                                    <th scope="row">3</th>
+                                    <td id="url2"></td>
+                                    <td id="user2"></td>
+                                    <td id="status2"></td>
+                                    <td id="works2"></td>
+                                    <td id="accept2"></td>
+                                    <td id="reject2"></td>
+                                  </tr>
+                                </tbody>
+                              </table>       
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <!--row 2 end -->
+                  <!--row 3 start -->
+                  <div class="row mt-4">
+                     <div class="col-12">
+                        <div class="card">
+                           <div class="card-top">
+                              <div class="card-header-title">Boards</div>
+                           </div>
+                           <div class="card-body">
+                              <table class="table mt-3 table-min-width">
+                                <thead>
+                                  <tr>
+                                    <th scope="col">Board #</th>
+                                    <th scope="col">Asic Num</th>
+                                    <th scope="col">Freq</th>
+                                    <th scope="col">Hashrate</th>
+                                    <!--<th scope="col">HW</th>-->
+                                    <th scope="col">Temp</th>
+                                    <th scope="col">Asic Status</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr id="board0">
+                                    <th scope="row">1</th>
+                                    <td id="asics0"></td>
+									<td id="freq0"></td>
+									<td id="rate0"></td>
+									<!--<td id="hw0"></td>-->
+									<td id="temp0"></td>
+                                    <td id="asic_stat0">
+										<p class="red-green-light" id="b0a0"></p>
+										<p class="red-green-light" id="b0a1"></p>
+										<p class="red-green-light" id="b0a2"></p>
+										<p class="red-green-light" id="b0a3"></p>
+										<p class="red-green-light" id="b0a4"></p>
+										<p class="red-green-light" id="b0a5"></p>
+										<p class="red-green-light" id="b0a6"></p>
+										<p class="red-green-light" id="b0a7"></p>
+									</td>
+                                  </tr>
+                                  <tr id="board1">
+                                    <th scope="row">2</th>
+                                    <td id="asics1"></td>
+                                    <td id="freq1"></td>
+									<td id="rate1"></td>
+									<!--<td id="hw1"></td>-->
+									<td id="temp1"></td>
+                                    <td id="asic_stat1">
+										<p class="red-green-light" id="b1a0"></p>
+										<p class="red-green-light" id="b1a1"></p>
+										<p class="red-green-light" id="b1a2"></p>
+										<p class="red-green-light" id="b1a3"></p>
+										<p class="red-green-light" id="b1a4"></p>
+										<p class="red-green-light" id="b1a5"></p>
+										<p class="red-green-light" id="b1a6"></p>
+										<p class="red-green-light" id="b1a7"></p>
+									</td>
+                                  </tr>
+                                  <tr id="board2">
+                                    <th scope="row">3</th>
+                                    <td id="asics2"></td>
+                                    <td id="freq2"></td>
+									<td id="rate2"></td>
+									<!--<td id="hw2"></td>-->
+									<td id="temp2"></td>
+                                    <td id="asic_stat2">
+										<p class="red-green-light" id="b2a0"></p>
+										<p class="red-green-light" id="b2a1"></p>
+										<p class="red-green-light" id="b2a2"></p>
+										<p class="red-green-light" id="b2a3"></p>
+										<p class="red-green-light" id="b2a4"></p>
+										<p class="red-green-light" id="b2a5"></p>
+										<p class="red-green-light" id="b2a6"></p>
+										<p class="red-green-light" id="b2a7"></p>
+									</td>
+                                  </tr>
+                                  <tr id="board3">
+                                    <th scope="row">4</th>
+                                    <td id="asics3"></td>
+                                    <td id="freq3"></td>
+									<td id="rate3"></td>
+									<!--<td id="hw3"></td>-->
+									<td id="temp3"></td>
+                                    <td id="asic_stat3">
+										<p class="red-green-light" id="b3a0"></p>
+										<p class="red-green-light" id="b3a1"></p>
+										<p class="red-green-light" id="b3a2"></p>
+										<p class="red-green-light" id="b3a3"></p>
+										<p class="red-green-light" id="b3a4"></p>
+										<p class="red-green-light" id="b3a5"></p>
+										<p class="red-green-light" id="b3a6"></p>
+										<p class="red-green-light" id="b3a7"></p>
+									</td>
+                                  </tr>
+                                  <tr id="board4">
+                                    <th scope="row">5</th>
+                                    <td id="asics4"></td>
+                                    <td id="freq4"></td>
+									<td id="rate4"></td>
+									<!--<td id="hw4"></td>-->
+									<td id="temp4"></td>
+                                    <td id="asic_stat4">
+										<p class="red-green-light" id="b4a0"></p>
+										<p class="red-green-light" id="b4a1"></p>
+										<p class="red-green-light" id="b4a2"></p>
+										<p class="red-green-light" id="b4a3"></p>
+										<p class="red-green-light" id="b4a4"></p>
+										<p class="red-green-light" id="b4a5"></p>
+										<p class="red-green-light" id="b4a6"></p>
+										<p class="red-green-light" id="b4a7"></p>
+									</td>
+                                  </tr>
+                                  <tr id="board5">
+                                    <th scope="row">6</th>
+                                    <td id="asics5"></td>
+                                    <td id="freq5"></td>
+									<td id="rate5"></td>
+									<!--<td id="hw5"></td>-->
+									<td id="temp5"></td>
+                                    <td id="asic_stat5">
+										<p class="red-green-light" id="b5a0"></p>
+										<p class="red-green-light" id="b5a1"></p>
+										<p class="red-green-light" id="b5a2"></p>
+										<p class="red-green-light" id="b5a3"></p>
+										<p class="red-green-light" id="b5a4"></p>
+										<p class="red-green-light" id="b5a5"></p>
+										<p class="red-green-light" id="b5a6"></p>
+										<p class="red-green-light" id="b5a7"></p>
+									</td>
+                                  </tr>
+                                </tbody>
+                              </table>       
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <!--row 3 end -->
+                  <!--row 4 start -->
+                  <div class="row mt-4" id="fan_module">
+                     <div class="col-12">
+                        <div class="card">
+                           <div class="card-top">
+                              <div class="card-header-title">Fans</div>
+                           </div>
+                           <div class="card-body">
+                              <table class="table mt-3">
+                                <thead>
+                                  <tr>
+                                    <th scope="col">Fan #</th>
+                                    <th scope="col">Speed</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr>
+                                    <th scope="row">1</th>
+                                    <td id="fan1"></td>
+                                  </tr>
+                                  <tr>
+                                    <th scope="row">2</th>
+                                    <td id="fan2"></td>
+                                  </tr>
+                                </tbody>
+                              </table>       
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <!--row 4 end -->
+
+               </div>
+            </main>
+            <!-- Main content end -->
+         </div>
+      </div>
+      <!-- Bootstrap Bundle with Popper -->
+      <script src="assets/plugins/bootstrap@5.0.0-beta2/bootstrap.bundle.min.js"></script>
+      <!-- Feather Icons -->
+      <script src="assets/plugins/feather-icons@4.28.0/feather.min.js"></script> 
+      <!-- Custom JS -->
+      <script src="assets/js/main.js"></script>
+   </body>
+</html>
