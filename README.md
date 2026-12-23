@@ -175,7 +175,7 @@ the compiler's version string and the build ID differ.
 ## Donations
 
 JasminerOpenFirmware and jasre are free and take no fee. If you find them
-useful, donations in ETHW are welcome:
+useful, donations are welcome:
 
 `0x928D9302A37686Ece967816B81d35824200A3976`
 
